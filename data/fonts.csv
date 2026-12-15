@@ -1,0 +1,667 @@
+index,family,family_dir,style,category,weight,italic,split,font_file,n_rescaled
+0,Fustat,fustat,regular,SANS_SERIF,400,0,train,Fustat[wght].ttf,0
+1,Fustat,fustat,bold,SANS_SERIF,700,0,train,Fustat[wght].ttf,0
+2,Major Mono Display,majormonodisplay,regular,MONOSPACE,400,0,val,MajorMonoDisplay-Regular.ttf,0
+3,Gentium Plus,gentiumplus,regular,SERIF,400,0,train,GentiumPlus-Regular.ttf,0
+4,Gentium Plus,gentiumplus,bold,SERIF,700,0,train,GentiumPlus-Bold.ttf,0
+5,Gentium Plus,gentiumplus,italic,SERIF,400,1,train,GentiumPlus-Italic.ttf,0
+6,Gothic A1,gothica1,regular,SANS_SERIF,400,0,val,GothicA1-Regular.ttf,0
+7,Gothic A1,gothica1,bold,SANS_SERIF,700,0,val,GothicA1-Bold.ttf,0
+8,Mr De Haviland,mrdehaviland,regular,HANDWRITING,400,0,train,MrDeHaviland-Regular.ttf,9
+9,Lexend Deca,lexenddeca,regular,SANS_SERIF,400,0,train,LexendDeca[wght].ttf,0
+10,Lexend Deca,lexenddeca,bold,SANS_SERIF,700,0,train,LexendDeca[wght].ttf,0
+11,Cormorant Unicase,cormorantunicase,regular,SERIF,400,0,train,CormorantUnicase-Regular.ttf,0
+12,Cormorant Unicase,cormorantunicase,bold,SERIF,700,0,train,CormorantUnicase-Bold.ttf,0
+13,Mirza,mirza,regular,SERIF,400,0,test,Mirza-Regular.ttf,0
+14,Mirza,mirza,bold,SERIF,700,0,test,Mirza-Bold.ttf,0
+15,Damion,damion,regular,HANDWRITING,400,0,train,Damion-Regular.ttf,0
+16,Cherish,cherish,regular,HANDWRITING,400,0,train,Cherish-Regular.ttf,18
+17,Patrick Hand,patrickhand,regular,HANDWRITING,400,0,train,PatrickHand-Regular.ttf,0
+18,Oleo Script Swash Caps,oleoscriptswashcaps,regular,DISPLAY,400,0,val,OleoScriptSwashCaps-Regular.ttf,1
+19,Oleo Script Swash Caps,oleoscriptswashcaps,bold,DISPLAY,700,0,val,OleoScriptSwashCaps-Bold.ttf,1
+20,Federo,federo,regular,SANS_SERIF,400,0,train,Federo-Regular.ttf,0
+21,SUSE Mono,susemono,regular,SANS_SERIF,400,0,train,SUSEMono[wght].ttf,0
+22,SUSE Mono,susemono,bold,SANS_SERIF,700,0,train,SUSEMono[wght].ttf,0
+23,SUSE Mono,susemono,italic,SANS_SERIF,400,1,train,SUSEMono-Italic[wght].ttf,0
+24,Noto Sans Khmer,notosanskhmer,regular,SANS_SERIF,400,0,train,"NotoSansKhmer[wdth,wght].ttf",0
+25,Noto Sans Khmer,notosanskhmer,bold,SANS_SERIF,700,0,train,"NotoSansKhmer[wdth,wght].ttf",0
+26,Krub,krub,regular,SANS_SERIF,400,0,train,Krub-Regular.ttf,0
+27,Krub,krub,bold,SANS_SERIF,700,0,train,Krub-Bold.ttf,0
+28,Krub,krub,italic,SANS_SERIF,400,1,train,Krub-Italic.ttf,0
+29,Vazirmatn,vazirmatn,regular,SANS_SERIF,400,0,train,Vazirmatn[wght].ttf,0
+30,Vazirmatn,vazirmatn,bold,SANS_SERIF,700,0,train,Vazirmatn[wght].ttf,0
+31,Commissioner,commissioner,regular,SANS_SERIF,400,0,train,"Commissioner[FLAR,VOLM,slnt,wght].ttf",0
+32,Commissioner,commissioner,bold,SANS_SERIF,700,0,train,"Commissioner[FLAR,VOLM,slnt,wght].ttf",0
+33,Noto Sans Hatran,notosanshatran,regular,SANS_SERIF,400,0,train,NotoSansHatran-Regular.ttf,0
+34,Rasa,rasa,regular,SERIF,400,0,train,Rasa[wght].ttf,0
+35,Rasa,rasa,bold,SERIF,700,0,train,Rasa[wght].ttf,0
+36,Rasa,rasa,italic,SERIF,400,1,train,Rasa-Italic[wght].ttf,0
+37,Noto Serif Dogra,notoserifdogra,regular,SERIF,400,0,val,NotoSerifDogra-Regular.ttf,0
+38,Noto Sans Batak,notosansbatak,regular,SANS_SERIF,400,0,test,NotoSansBatak-Regular.ttf,0
+39,Freehand,freehand,regular,DISPLAY,400,0,val,Freehand-Regular.ttf,3
+40,Wittgenstein,wittgenstein,regular,SERIF,400,0,train,Wittgenstein[wght].ttf,0
+41,Wittgenstein,wittgenstein,bold,SERIF,700,0,train,Wittgenstein[wght].ttf,0
+42,Wittgenstein,wittgenstein,italic,SERIF,400,1,train,Wittgenstein-Italic[wght].ttf,0
+43,News Cycle,newscycle,regular,SANS_SERIF,400,0,test,NewsCycle-Regular.ttf,0
+44,News Cycle,newscycle,bold,SANS_SERIF,700,0,test,NewsCycle-Bold.ttf,0
+45,Delicious Handrawn,delicioushandrawn,regular,HANDWRITING,400,0,train,DeliciousHandrawn-Regular.ttf,0
+46,Overpass,overpass,regular,SANS_SERIF,400,0,train,Overpass[wght].ttf,0
+47,Overpass,overpass,bold,SANS_SERIF,700,0,train,Overpass[wght].ttf,0
+48,Overpass,overpass,italic,SANS_SERIF,400,1,train,Overpass-Italic[wght].ttf,0
+49,Yarndings 12,yarndings12,regular,DISPLAY,400,0,train,Yarndings12-Regular.ttf,0
+50,Mervale Script,mervalescript,regular,HANDWRITING,400,0,train,MervaleScript-Regular.ttf,0
+51,Noto Sans Telugu,notosanstelugu,regular,SANS_SERIF,400,0,test,"NotoSansTelugu[wdth,wght].ttf",0
+52,Noto Sans Telugu,notosanstelugu,bold,SANS_SERIF,700,0,test,"NotoSansTelugu[wdth,wght].ttf",0
+53,Tiro Devanagari Marathi,tirodevanagarimarathi,regular,SERIF,400,0,train,TiroDevanagariMarathi-Regular.ttf,0
+54,Tiro Devanagari Marathi,tirodevanagarimarathi,italic,SERIF,400,1,train,TiroDevanagariMarathi-Italic.ttf,0
+55,Google Sans Flex,googlesansflex,regular,SANS_SERIF,400,0,train,"GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf",0
+56,Google Sans Flex,googlesansflex,bold,SANS_SERIF,700,0,train,"GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf",0
+57,Noto Sans Shavian,notosansshavian,regular,SANS_SERIF,400,0,train,NotoSansShavian-Regular.ttf,0
+58,Share Tech Mono,sharetechmono,regular,MONOSPACE,400,0,train,ShareTechMono-Regular.ttf,0
+59,Noto Serif Todhri,notoseriftodhri,regular,SERIF,400,0,val,NotoSerifTodhri-Regular.ttf,0
+60,Michroma,michroma,regular,SANS_SERIF,400,0,train,Michroma-Regular.ttf,1
+61,Iosevka Charon Mono,iosevkacharonmono,regular,MONOSPACE,400,0,train,IosevkaCharonMono-Regular.ttf,0
+62,Iosevka Charon Mono,iosevkacharonmono,bold,MONOSPACE,700,0,train,IosevkaCharonMono-Bold.ttf,0
+63,Iosevka Charon Mono,iosevkacharonmono,italic,MONOSPACE,400,1,train,IosevkaCharonMono-Italic.ttf,0
+64,Alfa Slab One,alfaslabone,regular,DISPLAY,400,0,train,AlfaSlabOne-Regular.ttf,0
+65,Noto Sans Devanagari,notosansdevanagari,regular,SANS_SERIF,400,0,train,"NotoSansDevanagari[wdth,wght].ttf",0
+66,Noto Sans Devanagari,notosansdevanagari,bold,SANS_SERIF,700,0,train,"NotoSansDevanagari[wdth,wght].ttf",0
+67,Chilanka,chilanka,regular,HANDWRITING,400,0,train,Chilanka-Regular.ttf,0
+68,Noto Sans Lao,notosanslao,regular,SANS_SERIF,400,0,val,"NotoSansLao[wdth,wght].ttf",0
+69,Noto Sans Lao,notosanslao,bold,SANS_SERIF,700,0,val,"NotoSansLao[wdth,wght].ttf",0
+70,Mansalva,mansalva,regular,HANDWRITING,400,0,train,Mansalva-Regular.ttf,2
+71,Orelega One,orelegaone,regular,DISPLAY,400,0,train,OrelegaOne-Regular.ttf,0
+72,Sansita,sansita,regular,SANS_SERIF,400,0,train,Sansita-Regular.ttf,0
+73,Sansita,sansita,bold,SANS_SERIF,700,0,train,Sansita-Bold.ttf,0
+74,Sansita,sansita,italic,SANS_SERIF,400,1,train,Sansita-Italic.ttf,0
+75,Slabo 27px,slabo27px,regular,SERIF,400,0,train,Slabo27px-Regular.ttf,0
+76,Modak,modak,regular,DISPLAY,400,0,train,Modak-Regular.ttf,0
+77,Amiri Quran,amiriquran,regular,SERIF,400,0,train,AmiriQuran-Regular.ttf,0
+78,Oswald,oswald,regular,SANS_SERIF,400,0,train,Oswald[wght].ttf,0
+79,Oswald,oswald,bold,SANS_SERIF,700,0,train,Oswald[wght].ttf,0
+80,Shafarik,shafarik,regular,DISPLAY,400,0,train,Shafarik-Regular.ttf,0
+81,Playpen Sans Thai,playpensansthai,regular,HANDWRITING,400,0,test,PlaypenSansThai[wght].ttf,0
+82,Playpen Sans Thai,playpensansthai,bold,HANDWRITING,700,0,test,PlaypenSansThai[wght].ttf,0
+83,Lakki Reddy,lakkireddy,regular,HANDWRITING,400,0,train,LakkiReddy-Regular.ttf,0
+84,Yuji Hentaigana Akebono,yujihentaiganaakebono,regular,HANDWRITING,400,0,val,YujiHentaiganaAkebono-Regular.ttf,1
+85,Advent Pro,adventpro,regular,SANS_SERIF,400,0,train,"AdventPro[wdth,wght].ttf",0
+86,Advent Pro,adventpro,bold,SANS_SERIF,700,0,train,"AdventPro[wdth,wght].ttf",0
+87,Advent Pro,adventpro,italic,SANS_SERIF,400,1,train,"AdventPro-Italic[wdth,wght].ttf",0
+88,Klee One,kleeone,regular,HANDWRITING,400,0,train,KleeOne-Regular.ttf,0
+89,Norican,norican,regular,HANDWRITING,400,0,train,Norican-Regular.ttf,2
+90,Mingzat,mingzat,regular,SANS_SERIF,400,0,train,Mingzat-Regular.ttf,0
+91,Manuale,manuale,regular,SERIF,400,0,test,Manuale[wght].ttf,0
+92,Manuale,manuale,bold,SERIF,700,0,test,Manuale[wght].ttf,0
+93,Manuale,manuale,italic,SERIF,400,1,test,Manuale-Italic[wght].ttf,0
+94,Chiron Hei HK,chironheihk,regular,SANS_SERIF,400,0,val,ChironHeiHK[wght].ttf,0
+95,Chiron Hei HK,chironheihk,bold,SANS_SERIF,700,0,val,ChironHeiHK[wght].ttf,0
+96,Chiron Hei HK,chironheihk,italic,SANS_SERIF,400,1,val,ChironHeiHK-Italic[wght].ttf,0
+97,Ovo,ovo,regular,SERIF,400,0,test,Ovo-Regular.ttf,0
+98,Gafata,gafata,regular,SANS_SERIF,400,0,test,Gafata-Regular.ttf,0
+99,Caudex,caudex,regular,SERIF,400,0,train,Caudex-Regular.ttf,0
+100,Caudex,caudex,bold,SERIF,700,0,train,Caudex-Bold.ttf,0
+101,Caudex,caudex,italic,SERIF,400,1,train,Caudex-Italic.ttf,0
+102,Dela Gothic One,delagothicone,regular,DISPLAY,400,0,train,DelaGothicOne-Regular.ttf,0
+103,Epunda Sans,epundasans,regular,SANS_SERIF,400,0,test,EpundaSans[wght].ttf,0
+104,Epunda Sans,epundasans,bold,SANS_SERIF,700,0,test,EpundaSans[wght].ttf,0
+105,Epunda Sans,epundasans,italic,SANS_SERIF,400,1,test,EpundaSans-Italic[wght].ttf,0
+106,Noto Sans NKo,notosansnko,regular,SANS_SERIF,400,0,train,NotoSansNKo-Regular.ttf,0
+107,Edu NSW ACT Foundation,edunswactfoundation,regular,HANDWRITING,400,0,train,EduNSWACTFoundation[wght].ttf,0
+108,Edu NSW ACT Foundation,edunswactfoundation,bold,HANDWRITING,700,0,train,EduNSWACTFoundation[wght].ttf,0
+109,Braah One,braahone,regular,SANS_SERIF,400,0,train,BraahOne-Regular.ttf,0
+110,Gveret Levin,gveretlevin,regular,HANDWRITING,400,0,val,GveretLevin-Regular.ttf,5
+111,Didact Gothic,didactgothic,regular,SANS_SERIF,400,0,train,DidactGothic-Regular.ttf,0
+112,Redacted Script,redactedscript,regular,DISPLAY,400,0,train,RedactedScript-Regular.ttf,20
+113,Redacted Script,redactedscript,bold,DISPLAY,700,0,train,RedactedScript-Bold.ttf,0
+114,Platypi,platypi,regular,SERIF,400,0,test,Platypi[wght].ttf,0
+115,Platypi,platypi,bold,SERIF,700,0,test,Platypi[wght].ttf,0
+116,Platypi,platypi,italic,SERIF,400,1,test,Platypi-Italic[wght].ttf,0
+117,Rubik Mono One,rubikmonoone,regular,SANS_SERIF,400,0,train,RubikMonoOne-Regular.ttf,0
+118,Griffy,griffy,regular,DISPLAY,400,0,train,Griffy-Regular.ttf,2
+119,Sumana,sumana,regular,SERIF,400,0,train,Sumana-Regular.ttf,0
+120,Sumana,sumana,bold,SERIF,700,0,train,Sumana-Bold.ttf,0
+121,Barlow Semi Condensed,barlowsemicondensed,regular,SANS_SERIF,400,0,test,BarlowSemiCondensed-Regular.ttf,0
+122,Barlow Semi Condensed,barlowsemicondensed,bold,SANS_SERIF,700,0,test,BarlowSemiCondensed-Bold.ttf,0
+123,Barlow Semi Condensed,barlowsemicondensed,italic,SANS_SERIF,400,1,test,BarlowSemiCondensed-Italic.ttf,0
+124,Poltawski Nowy,poltawskinowy,regular,SERIF,400,0,train,PoltawskiNowy[wght].ttf,0
+125,Poltawski Nowy,poltawskinowy,bold,SERIF,700,0,train,PoltawskiNowy[wght].ttf,0
+126,Poltawski Nowy,poltawskinowy,italic,SERIF,400,1,train,PoltawskiNowy-Italic[wght].ttf,0
+127,Lusitana,lusitana,regular,SERIF,400,0,train,Lusitana-Regular.ttf,0
+128,Lusitana,lusitana,bold,SERIF,700,0,train,Lusitana-Bold.ttf,0
+129,Play,play,regular,SANS_SERIF,400,0,val,Play-Regular.ttf,0
+130,Play,play,bold,SANS_SERIF,700,0,val,Play-Bold.ttf,0
+131,Yuyu Short,yuyushort,regular,HANDWRITING,400,0,train,YuyuShort-Regular.ttf,0
+132,Clarity City,claritycity,regular,SANS_SERIF,400,0,test,ClarityCity[wght].ttf,0
+133,Clarity City,claritycity,bold,SANS_SERIF,700,0,test,ClarityCity[wght].ttf,0
+134,Clarity City,claritycity,italic,SANS_SERIF,400,1,test,ClarityCity-Italic[wght].ttf,0
+135,Noto Sans Tagalog,notosanstagalog,regular,SANS_SERIF,400,0,val,NotoSansTagalog-Regular.ttf,0
+136,Solitreo,solitreo,regular,HANDWRITING,400,0,train,Solitreo-Regular.ttf,0
+137,Tilt Warp,tiltwarp,regular,DISPLAY,400,0,val,"TiltWarp[XROT,YROT].ttf",0
+138,Tilt Warp,tiltwarp,bold,DISPLAY,700,0,val,"TiltWarp[XROT,YROT].ttf",0
+139,Limelight,limelight,regular,DISPLAY,400,0,train,Limelight-Regular.ttf,0
+140,Noto Sans Thaana,notosansthaana,regular,SANS_SERIF,400,0,train,NotoSansThaana[wght].ttf,0
+141,Noto Sans Thaana,notosansthaana,bold,SANS_SERIF,700,0,train,NotoSansThaana[wght].ttf,0
+142,Chau Philomene One,chauphilomeneone,regular,SANS_SERIF,400,0,train,ChauPhilomeneOne-Regular.ttf,0
+143,Chau Philomene One,chauphilomeneone,italic,SANS_SERIF,400,1,train,ChauPhilomeneOne-Italic.ttf,0
+144,Holtwood One SC,holtwoodonesc,regular,SERIF,400,0,train,HoltwoodOneSC-Regular.ttf,1
+145,Signika Negative SC,signikanegativesc,regular,SANS_SERIF,400,0,test,SignikaNegativeSC-Regular.ttf,0
+146,Signika Negative SC,signikanegativesc,bold,SANS_SERIF,700,0,test,SignikaNegativeSC-Bold.ttf,0
+147,Noto Sans Arabic,notosansarabic,regular,SANS_SERIF,400,0,train,"NotoSansArabic[wdth,wght].ttf",0
+148,Noto Sans Arabic,notosansarabic,bold,SANS_SERIF,700,0,train,"NotoSansArabic[wdth,wght].ttf",0
+149,Marmelad,marmelad,regular,SANS_SERIF,400,0,train,Marmelad-Regular.ttf,0
+150,Amatic SC,amaticsc,regular,HANDWRITING,400,0,train,AmaticSC-Regular.ttf,0
+151,Amatic SC,amaticsc,bold,HANDWRITING,700,0,train,AmaticSC-Bold.ttf,0
+152,Noto Sans Old Italic,notosansolditalic,regular,SANS_SERIF,400,0,train,NotoSansOldItalic-Regular.ttf,0
+153,Space Grotesk,spacegrotesk,regular,SANS_SERIF,400,0,train,SpaceGrotesk[wght].ttf,0
+154,Space Grotesk,spacegrotesk,bold,SANS_SERIF,700,0,train,SpaceGrotesk[wght].ttf,0
+155,Zilla Slab Highlight,zillaslabhighlight,regular,SERIF,400,0,train,ZillaSlabHighlight-Regular.ttf,0
+156,Zilla Slab Highlight,zillaslabhighlight,bold,SERIF,700,0,train,ZillaSlabHighlight-Bold.ttf,0
+157,Rock 3D,rock3d,regular,DISPLAY,400,0,train,Rock3D-Regular.ttf,0
+158,Grechen Fuemen,grechenfuemen,regular,HANDWRITING,400,0,train,GrechenFuemen-Regular.ttf,1
+159,Ruslan Display,ruslandisplay,regular,DISPLAY,400,0,test,RuslanDisplay-Regular.ttf,6
+160,Source Code Pro,sourcecodepro,regular,MONOSPACE,400,0,train,SourceCodePro[wght].ttf,0
+161,Source Code Pro,sourcecodepro,bold,MONOSPACE,700,0,train,SourceCodePro[wght].ttf,0
+162,Source Code Pro,sourcecodepro,italic,MONOSPACE,400,1,train,SourceCodePro-Italic[wght].ttf,0
+163,Bhavuka,bhavuka,regular,DISPLAY,400,0,train,Bhavuka-Regular.ttf,0
+164,Atkinson Hyperlegible,atkinsonhyperlegible,regular,SANS_SERIF,400,0,train,AtkinsonHyperlegible-Regular.ttf,0
+165,Atkinson Hyperlegible,atkinsonhyperlegible,bold,SANS_SERIF,700,0,train,AtkinsonHyperlegible-Bold.ttf,0
+166,Atkinson Hyperlegible,atkinsonhyperlegible,italic,SANS_SERIF,400,1,train,AtkinsonHyperlegible-Italic.ttf,0
+167,Srisakdi,srisakdi,regular,DISPLAY,400,0,train,Srisakdi-Regular.ttf,4
+168,Srisakdi,srisakdi,bold,DISPLAY,700,0,train,Srisakdi-Bold.ttf,4
+169,Mozilla Headline,mozillaheadline,regular,SANS_SERIF,400,0,train,"MozillaHeadline[wdth,wght].ttf",0
+170,Mozilla Headline,mozillaheadline,bold,SANS_SERIF,700,0,train,"MozillaHeadline[wdth,wght].ttf",0
+171,ZCOOL XiaoWei,zcoolxiaowei,regular,SANS_SERIF,400,0,test,ZCOOLXiaoWei-Regular.ttf,0
+172,Plaster,plaster,regular,DISPLAY,400,0,train,Plaster-Regular.ttf,0
+173,New Rocker,newrocker,regular,DISPLAY,400,0,train,NewRocker-Regular.ttf,0
+174,Pompiere,pompiere,regular,DISPLAY,400,0,test,Pompiere-Regular.ttf,0
+175,Anton,anton,regular,DISPLAY,400,0,train,Anton-Regular.ttf,0
+176,Bungee Color,bungeecolor,regular,DISPLAY,400,0,train,BungeeColor-Regular.ttf,0
+177,Maname,maname,regular,SERIF,400,0,train,Maname-Regular.ttf,0
+178,Bruno Ace SC,brunoacesc,regular,DISPLAY,400,0,val,BrunoAceSC-Regular.ttf,0
+179,Beiruti,beiruti,regular,SANS_SERIF,400,0,train,Beiruti[wght].ttf,0
+180,Beiruti,beiruti,bold,SANS_SERIF,700,0,train,Beiruti[wght].ttf,0
+181,Noto Serif SC,notoserifsc,regular,SERIF,400,0,train,NotoSerifSC[wght].ttf,0
+182,Noto Serif SC,notoserifsc,bold,SERIF,700,0,train,NotoSerifSC[wght].ttf,0
+183,Mukta Malar,muktamalar,regular,SANS_SERIF,400,0,train,MuktaMalar-Regular.ttf,0
+184,Mukta Malar,muktamalar,bold,SANS_SERIF,700,0,train,MuktaMalar-Bold.ttf,0
+185,Noto Sans Kannada,notosanskannada,regular,SANS_SERIF,400,0,val,"NotoSansKannada[wdth,wght].ttf",0
+186,Noto Sans Kannada,notosanskannada,bold,SANS_SERIF,700,0,val,"NotoSansKannada[wdth,wght].ttf",0
+187,Sistype,sistype,regular,SANS_SERIF,400,0,train,Sistype-Regular.ttf,0
+188,Sistype,sistype,bold,SANS_SERIF,700,0,train,Sistype-Bold.ttf,0
+189,Sistype,sistype,italic,SANS_SERIF,400,1,train,Sistype-Italic.ttf,0
+190,Mohave,mohave,regular,SANS_SERIF,400,0,train,Mohave[wght].ttf,0
+191,Mohave,mohave,bold,SANS_SERIF,700,0,train,Mohave[wght].ttf,0
+192,Mohave,mohave,italic,SANS_SERIF,400,1,train,Mohave-Italic[wght].ttf,0
+193,Doppio One,doppioone,regular,SANS_SERIF,400,0,test,DoppioOne-Regular.ttf,0
+194,Noto Sans Samaritan,notosanssamaritan,regular,SANS_SERIF,400,0,train,NotoSansSamaritan-Regular.ttf,0
+195,Nanum Gothic Coding,nanumgothiccoding,regular,HANDWRITING,400,0,train,NanumGothicCoding-Regular.ttf,0
+196,Nanum Gothic Coding,nanumgothiccoding,bold,HANDWRITING,700,0,train,NanumGothicCoding-Bold.ttf,0
+197,Akatab,akatab,regular,SANS_SERIF,400,0,train,Akatab-Regular.ttf,0
+198,Akatab,akatab,bold,SANS_SERIF,700,0,train,Akatab-Bold.ttf,0
+199,Grape Nuts,grapenuts,regular,HANDWRITING,400,0,train,GrapeNuts-Regular.ttf,0
+200,Annapurna SIL,annapurnasil,regular,SERIF,400,0,test,AnnapurnaSIL-Regular.ttf,0
+201,Annapurna SIL,annapurnasil,bold,SERIF,700,0,test,AnnapurnaSIL-Bold.ttf,0
+202,Libre Franklin,librefranklin,regular,SANS_SERIF,400,0,train,LibreFranklin[wght].ttf,0
+203,Libre Franklin,librefranklin,bold,SANS_SERIF,700,0,train,LibreFranklin[wght].ttf,0
+204,Libre Franklin,librefranklin,italic,SANS_SERIF,400,1,train,LibreFranklin-Italic[wght].ttf,0
+205,Eagle Lake,eaglelake,regular,HANDWRITING,400,0,train,EagleLake-Regular.ttf,6
+206,Noto Sans Osmanya,notosansosmanya,regular,SANS_SERIF,400,0,train,NotoSansOsmanya-Regular.ttf,0
+207,Datatype,datatype,regular,MONOSPACE,400,0,train,"Datatype[wdth,wght].ttf",0
+208,Datatype,datatype,bold,MONOSPACE,700,0,train,"Datatype[wdth,wght].ttf",0
+209,Della Respira,dellarespira,regular,SERIF,400,0,test,DellaRespira-Regular.ttf,0
+210,Literata,literata,regular,SERIF,400,0,train,"Literata[opsz,wght].ttf",0
+211,Literata,literata,bold,SERIF,700,0,train,"Literata[opsz,wght].ttf",0
+212,Literata,literata,italic,SERIF,400,1,train,"Literata-Italic[opsz,wght].ttf",0
+213,Noto Serif Yezidi,notoserifyezidi,regular,SERIF,400,0,test,NotoSerifYezidi[wght].ttf,0
+214,Noto Serif Yezidi,notoserifyezidi,bold,SERIF,700,0,test,NotoSerifYezidi[wght].ttf,0
+215,Faustina,faustina,regular,SERIF,400,0,train,Faustina[wght].ttf,0
+216,Faustina,faustina,bold,SERIF,700,0,train,Faustina[wght].ttf,0
+217,Faustina,faustina,italic,SERIF,400,1,train,Faustina-Italic[wght].ttf,0
+218,Redaction 100,redaction100,regular,DISPLAY,400,0,val,Redaction100-Regular.ttf,0
+219,Redaction 100,redaction100,bold,DISPLAY,700,0,val,Redaction100-Bold.ttf,0
+220,Redaction 100,redaction100,italic,DISPLAY,400,1,val,Redaction100-Italic.ttf,0
+221,Unlock,unlock,regular,DISPLAY,400,0,train,Unlock-Regular.ttf,0
+222,Roboto Flex,robotoflex,regular,SANS_SERIF,400,0,train,"RobotoFlex[GRAD,opsz,slnt,wdth,wght].ttf",0
+223,Roboto Flex,robotoflex,bold,SANS_SERIF,700,0,train,"RobotoFlex[GRAD,opsz,slnt,wdth,wght].ttf",0
+224,Noto Sans Runic,notosansrunic,regular,SANS_SERIF,400,0,train,NotoSansRunic-Regular.ttf,0
+225,Noto Serif NP Hmong,notoserifnphmong,regular,SERIF,400,0,train,NotoSerifNPHmong[wght].ttf,0
+226,Noto Serif NP Hmong,notoserifnphmong,bold,SERIF,700,0,train,NotoSerifNPHmong[wght].ttf,0
+227,Google Sans Gurage,googlesansgurage,regular,SANS_SERIF,400,0,val,"GoogleSansGurage[opsz,wght].ttf",0
+228,Google Sans Gurage,googlesansgurage,bold,SANS_SERIF,700,0,val,"GoogleSansGurage[opsz,wght].ttf",0
+229,Google Sans Gurage,googlesansgurage,italic,SANS_SERIF,400,1,val,"GoogleSansGurage-Italic[opsz,wght].ttf",0
+230,Noto Sans Syriac Eastern,notosanssyriaceastern,regular,SANS_SERIF,400,0,val,NotoSansSyriacEastern[wght].ttf,0
+231,Noto Sans Syriac Eastern,notosanssyriaceastern,bold,SANS_SERIF,700,0,val,NotoSansSyriacEastern[wght].ttf,0
+232,Rubik Storm,rubikstorm,regular,DISPLAY,400,0,train,RubikStorm-Regular.ttf,0
+233,Ramabhadra,ramabhadra,regular,SANS_SERIF,400,0,train,Ramabhadra-Regular.ttf,0
+234,Miriam Libre,miriamlibre,regular,SANS_SERIF,400,0,train,MiriamLibre[wght].ttf,0
+235,Miriam Libre,miriamlibre,bold,SANS_SERIF,700,0,train,MiriamLibre[wght].ttf,0
+236,Amiko,amiko,regular,SANS_SERIF,400,0,train,Amiko-Regular.ttf,0
+237,Amiko,amiko,bold,SANS_SERIF,700,0,train,Amiko-Bold.ttf,0
+238,Ancizar Serif,ancizarserif,regular,SERIF,400,0,train,AncizarSerif[wght].ttf,0
+239,Ancizar Serif,ancizarserif,bold,SERIF,700,0,train,AncizarSerif[wght].ttf,0
+240,Ancizar Serif,ancizarserif,italic,SERIF,400,1,train,AncizarSerif-Italic[wght].ttf,0
+241,DM Serif Display,dmserifdisplay,regular,SERIF,400,0,train,DMSerifDisplay-Regular.ttf,0
+242,DM Serif Display,dmserifdisplay,italic,SERIF,400,1,train,DMSerifDisplay-Italic.ttf,0
+243,Strichpunkt Sans,strichpunktsans,regular,SANS_SERIF,400,0,train,"StrichpunktSans[wdth,wght].ttf",0
+244,Strichpunkt Sans,strichpunktsans,bold,SANS_SERIF,700,0,train,"StrichpunktSans[wdth,wght].ttf",0
+245,Hibur Mono,hiburmono,regular,MONOSPACE,400,0,val,HiburMono-Regular.ttf,0
+246,UoqMunThenKhung,uoqmunthenkhung,regular,SERIF,400,0,train,UoqMunThenKhung-Regular.ttf,0
+247,Rokkitt,rokkitt,regular,SERIF,400,0,train,Rokkitt[wght].ttf,0
+248,Rokkitt,rokkitt,bold,SERIF,700,0,train,Rokkitt[wght].ttf,0
+249,Rokkitt,rokkitt,italic,SERIF,400,1,train,Rokkitt-Italic[wght].ttf,0
+250,Noto Serif Kannada,notoserifkannada,regular,SERIF,400,0,test,NotoSerifKannada[wght].ttf,0
+251,Noto Serif Kannada,notoserifkannada,bold,SERIF,700,0,test,NotoSerifKannada[wght].ttf,0
+252,Rubik Beastly,rubikbeastly,regular,DISPLAY,400,0,train,RubikBeastly-Regular.ttf,0
+253,Charis SIL,charissil,regular,SERIF,400,0,train,CharisSIL-Regular.ttf,0
+254,Charis SIL,charissil,bold,SERIF,700,0,train,CharisSIL-Bold.ttf,0
+255,Charis SIL,charissil,italic,SERIF,400,1,train,CharisSIL-Italic.ttf,0
+256,Ysabeau,ysabeau,regular,SANS_SERIF,400,0,train,Ysabeau[wght].ttf,0
+257,Ysabeau,ysabeau,bold,SANS_SERIF,700,0,train,Ysabeau[wght].ttf,0
+258,Ysabeau,ysabeau,italic,SANS_SERIF,400,1,train,Ysabeau-Italic[wght].ttf,0
+259,Overlock SC,overlocksc,regular,DISPLAY,400,0,train,OverlockSC-Regular.ttf,0
+260,Petrona,petrona,regular,SERIF,400,0,train,Petrona[wght].ttf,0
+261,Petrona,petrona,bold,SERIF,700,0,train,Petrona[wght].ttf,0
+262,Petrona,petrona,italic,SERIF,400,1,train,Petrona-Italic[wght].ttf,0
+263,Average Sans,averagesans,regular,SANS_SERIF,400,0,train,AverageSans-Regular.ttf,0
+264,Rouge Script,rougescript,regular,HANDWRITING,400,0,train,RougeScript-Regular.ttf,0
+265,Radio Canada Big,radiocanadabig,regular,SANS_SERIF,400,0,val,RadioCanadaBig[wght].ttf,0
+266,Radio Canada Big,radiocanadabig,bold,SANS_SERIF,700,0,val,RadioCanadaBig[wght].ttf,0
+267,Radio Canada Big,radiocanadabig,italic,SANS_SERIF,400,1,val,RadioCanadaBig-Italic[wght].ttf,0
+268,Vollkorn,vollkorn,regular,SERIF,400,0,train,Vollkorn[wght].ttf,0
+269,Vollkorn,vollkorn,bold,SERIF,700,0,train,Vollkorn[wght].ttf,0
+270,Vollkorn,vollkorn,italic,SERIF,400,1,train,Vollkorn-Italic[wght].ttf,0
+271,Cabin Sketch,cabinsketch,regular,DISPLAY,400,0,test,CabinSketch-Regular.ttf,0
+272,Cabin Sketch,cabinsketch,bold,DISPLAY,700,0,test,CabinSketch-Bold.ttf,0
+273,Sawarabi Gothic,sawarabigothic,regular,SANS_SERIF,400,0,train,SawarabiGothic-Regular.ttf,0
+274,Rosario,rosario,regular,SANS_SERIF,400,0,train,Rosario[wght].ttf,0
+275,Rosario,rosario,bold,SANS_SERIF,700,0,train,Rosario[wght].ttf,0
+276,Rosario,rosario,italic,SANS_SERIF,400,1,train,Rosario-Italic[wght].ttf,0
+277,Strait,strait,regular,SANS_SERIF,400,0,train,Strait-Regular.ttf,0
+278,Averia Gruesa Libre,averiagruesalibre,regular,DISPLAY,400,0,train,AveriaGruesaLibre-Regular.ttf,0
+279,Savate,savate,regular,SANS_SERIF,400,0,train,Savate[wght].ttf,0
+280,Savate,savate,bold,SANS_SERIF,700,0,train,Savate[wght].ttf,0
+281,Savate,savate,italic,SANS_SERIF,400,1,train,Savate-Italic[wght].ttf,0
+282,Noto Sans Vithkuqi,notosansvithkuqi,regular,SANS_SERIF,400,0,train,NotoSansVithkuqi[wght].ttf,0
+283,Noto Sans Vithkuqi,notosansvithkuqi,bold,SANS_SERIF,700,0,train,NotoSansVithkuqi[wght].ttf,0
+284,Finger Paint,fingerpaint,regular,DISPLAY,400,0,val,FingerPaint-Regular.ttf,1
+285,Heebo,heebo,regular,SANS_SERIF,400,0,train,Heebo[wght].ttf,0
+286,Heebo,heebo,bold,SANS_SERIF,700,0,train,Heebo[wght].ttf,0
+287,Mako,mako,regular,SANS_SERIF,400,0,val,Mako-Regular.ttf,0
+288,Noto Sans Sora Sompeng,notosanssorasompeng,regular,SANS_SERIF,400,0,train,NotoSansSoraSompeng[wght].ttf,0
+289,Noto Sans Sora Sompeng,notosanssorasompeng,bold,SANS_SERIF,700,0,train,NotoSansSoraSompeng[wght].ttf,0
+290,Sree Krushnadevaraya,sreekrushnadevaraya,regular,SERIF,400,0,train,SreeKrushnadevaraya-Regular.ttf,0
+291,Noto Sans Marchen,notosansmarchen,regular,SANS_SERIF,400,0,train,NotoSansMarchen-Regular.ttf,0
+292,Briem Hand,briemhand,regular,HANDWRITING,400,0,test,BriemHand[wght].ttf,0
+293,Briem Hand,briemhand,bold,HANDWRITING,700,0,test,BriemHand[wght].ttf,0
+294,Berkshire Swash,berkshireswash,regular,HANDWRITING,400,0,train,BerkshireSwash-Regular.ttf,0
+295,New Amsterdam,newamsterdam,regular,SANS_SERIF,400,0,train,NewAmsterdam-Regular.ttf,0
+296,Stoke,stoke,regular,SERIF,400,0,val,Stoke-Regular.ttf,0
+297,Pochaevsk,pochaevsk,regular,DISPLAY,400,0,train,Pochaevsk-Regular.ttf,0
+298,Pirata One,pirataone,regular,DISPLAY,400,0,train,PirataOne-Regular.ttf,0
+299,Asta Sans,astasans,regular,SANS_SERIF,400,0,val,AstaSans[wght].ttf,0
+300,Asta Sans,astasans,bold,SANS_SERIF,700,0,val,AstaSans[wght].ttf,0
+301,Baskervville SC,baskervvillesc,regular,SERIF,400,0,test,BaskervvilleSC[wght].ttf,0
+302,Baskervville SC,baskervvillesc,bold,SERIF,700,0,test,BaskervvilleSC[wght].ttf,0
+303,Carlito,carlito,regular,SANS_SERIF,400,0,val,Carlito-Regular.ttf,0
+304,Carlito,carlito,bold,SANS_SERIF,700,0,val,Carlito-Bold.ttf,0
+305,Carlito,carlito,italic,SANS_SERIF,400,1,val,Carlito-Italic.ttf,0
+306,Yomogi,yomogi,regular,HANDWRITING,400,0,train,Yomogi-Regular.ttf,0
+307,Enriqueta,enriqueta,regular,SERIF,400,0,train,Enriqueta-Regular.ttf,0
+308,Enriqueta,enriqueta,bold,SERIF,700,0,train,Enriqueta-Bold.ttf,0
+309,Allura,allura,regular,HANDWRITING,400,0,val,Allura-Regular.ttf,9
+310,Krona One,kronaone,regular,SANS_SERIF,400,0,train,KronaOne-Regular.ttf,0
+311,Noto Sans Pau Cin Hau,notosanspaucinhau,regular,SANS_SERIF,400,0,train,NotoSansPauCinHau-Regular.ttf,0
+312,Roboto Condensed,robotocondensed,regular,SANS_SERIF,400,0,val,RobotoCondensed[wght].ttf,0
+313,Roboto Condensed,robotocondensed,bold,SANS_SERIF,700,0,val,RobotoCondensed[wght].ttf,0
+314,Roboto Condensed,robotocondensed,italic,SANS_SERIF,400,1,val,RobotoCondensed-Italic[wght].ttf,0
+315,Rubik Vinyl,rubikvinyl,regular,DISPLAY,400,0,test,RubikVinyl-Regular.ttf,0
+316,Jersey 10 Charted,jersey10charted,regular,DISPLAY,400,0,train,Jersey10Charted-Regular.ttf,0
+317,Wix Madefor Display,wixmadefordisplay,regular,SANS_SERIF,400,0,train,WixMadeforDisplay[wght].ttf,0
+318,Wix Madefor Display,wixmadefordisplay,bold,SANS_SERIF,700,0,train,WixMadeforDisplay[wght].ttf,0
+319,DM Serif Text,dmseriftext,regular,SERIF,400,0,test,DMSerifText-Regular.ttf,0
+320,DM Serif Text,dmseriftext,italic,SERIF,400,1,test,DMSerifText-Italic.ttf,0
+321,Noto Sans Khudawadi,notosanskhudawadi,regular,SANS_SERIF,400,0,test,NotoSansKhudawadi-Regular.ttf,0
+322,Sarala,sarala,regular,SANS_SERIF,400,0,train,Sarala-Regular.ttf,0
+323,Sarala,sarala,bold,SANS_SERIF,700,0,train,Sarala-Bold.ttf,0
+324,Rozha One,rozhaone,regular,SERIF,400,0,train,RozhaOne-Regular.ttf,0
+325,Poly,poly,regular,SERIF,400,0,test,Poly-Regular.ttf,0
+326,Poly,poly,italic,SERIF,400,1,test,Poly-Italic.ttf,0
+327,Mandali,mandali,regular,SANS_SERIF,400,0,train,Mandali-Regular.ttf,0
+328,PT Sans Narrow,ptsansnarrow,regular,SANS_SERIF,400,0,test,PT_Sans-Narrow-Web-Regular.ttf,0
+329,PT Sans Narrow,ptsansnarrow,bold,SANS_SERIF,700,0,test,PT_Sans-Narrow-Web-Bold.ttf,0
+330,Trirong,trirong,regular,SERIF,400,0,val,Trirong-Regular.ttf,0
+331,Trirong,trirong,bold,SERIF,700,0,val,Trirong-Bold.ttf,0
+332,Trirong,trirong,italic,SERIF,400,1,val,Trirong-Italic.ttf,0
+333,Halant,halant,regular,SERIF,400,0,train,Halant-Regular.ttf,0
+334,Halant,halant,bold,SERIF,700,0,train,Halant-Bold.ttf,0
+335,Hachi Maru Pop,hachimarupop,regular,HANDWRITING,400,0,train,HachiMaruPop-Regular.ttf,0
+336,Niconne,niconne,regular,HANDWRITING,400,0,train,Niconne-Regular.ttf,0
+337,Londrina Shadow,londrinashadow,regular,DISPLAY,400,0,train,LondrinaShadow-Regular.ttf,0
+338,Rubik Glitch Pop,rubikglitchpop,regular,DISPLAY,400,0,train,RubikGlitchPop-Regular.ttf,0
+339,Noto Sans Ugaritic,notosansugaritic,regular,SANS_SERIF,400,0,train,NotoSansUgaritic-Regular.ttf,0
+340,Noto Sans Mandaic,notosansmandaic,regular,SANS_SERIF,400,0,train,NotoSansMandaic-Regular.ttf,0
+341,Kalnia Glaze,kalniaglaze,regular,DISPLAY,400,0,train,"KalniaGlaze[wdth,wght].ttf",0
+342,Kalnia Glaze,kalniaglaze,bold,DISPLAY,700,0,train,"KalniaGlaze[wdth,wght].ttf",0
+343,Noto Sans Hanifi Rohingya,notosanshanifirohingya,regular,SANS_SERIF,400,0,train,NotoSansHanifiRohingya[wght].ttf,0
+344,Noto Sans Hanifi Rohingya,notosanshanifirohingya,bold,SANS_SERIF,700,0,train,NotoSansHanifiRohingya[wght].ttf,0
+345,Noto Serif Vithkuqi,notoserifvithkuqi,regular,SERIF,400,0,train,NotoSerifVithkuqi[wght].ttf,0
+346,Noto Serif Vithkuqi,notoserifvithkuqi,bold,SERIF,700,0,train,NotoSerifVithkuqi[wght].ttf,0
+347,Fredoka,fredoka,regular,SANS_SERIF,400,0,train,"Fredoka[wdth,wght].ttf",0
+348,Fredoka,fredoka,bold,SANS_SERIF,700,0,train,"Fredoka[wdth,wght].ttf",0
+349,Noto Sans Indic Siyaq Numbers,notosansindicsiyaqnumbers,regular,SANS_SERIF,400,0,train,NotoSansIndicSiyaqNumbers-Regular.ttf,0
+350,Titan One,titanone,regular,DISPLAY,400,0,test,TitanOne-Regular.ttf,0
+351,Noto Serif Oriya,notoseriforiya,regular,SERIF,400,0,train,NotoSerifOriya[wght].ttf,0
+352,Noto Serif Oriya,notoseriforiya,bold,SERIF,700,0,train,NotoSerifOriya[wght].ttf,0
+353,Hurricane,hurricane,regular,HANDWRITING,400,0,train,Hurricane-Regular.ttf,5
+354,Geom,geom,regular,SANS_SERIF,400,0,train,Geom[wght].ttf,0
+355,Geom,geom,bold,SANS_SERIF,700,0,train,Geom[wght].ttf,0
+356,Geom,geom,italic,SANS_SERIF,400,1,train,Geom-Italic[wght].ttf,0
+357,Noto Sans JP,notosansjp,regular,SANS_SERIF,400,0,val,NotoSansJP[wght].ttf,0
+358,Noto Sans JP,notosansjp,bold,SANS_SERIF,700,0,val,NotoSansJP[wght].ttf,0
+359,Tilt Prism,tiltprism,regular,DISPLAY,400,0,train,"TiltPrism[XROT,YROT].ttf",0
+360,Tilt Prism,tiltprism,bold,DISPLAY,700,0,train,"TiltPrism[XROT,YROT].ttf",0
+361,Padyakke Expanded One,padyakkeexpandedone,regular,SERIF,400,0,train,PadyakkeExpandedOne-Regular.ttf,9
+362,Keania One,keaniaone,regular,DISPLAY,400,0,train,KeaniaOne-Regular.ttf,0
+363,Mystery Quest,mysteryquest,regular,DISPLAY,400,0,train,MysteryQuest-Regular.ttf,1
+364,Noto Sans Ol Chiki,notosansolchiki,regular,SANS_SERIF,400,0,train,NotoSansOlChiki[wght].ttf,0
+365,Noto Sans Ol Chiki,notosansolchiki,bold,SANS_SERIF,700,0,train,NotoSansOlChiki[wght].ttf,0
+366,Jacquard 12,jacquard12,regular,DISPLAY,400,0,val,Jacquard12-Regular.ttf,0
+367,B612,b612,regular,SANS_SERIF,400,0,train,B612-Regular.ttf,0
+368,B612,b612,bold,SANS_SERIF,700,0,train,B612-Bold.ttf,0
+369,B612,b612,italic,SANS_SERIF,400,1,train,B612-Italic.ttf,0
+370,Catamaran,catamaran,regular,SANS_SERIF,400,0,train,Catamaran[wght].ttf,0
+371,Catamaran,catamaran,bold,SANS_SERIF,700,0,train,Catamaran[wght].ttf,0
+372,Noto Sans Sinhala,notosanssinhala,regular,SANS_SERIF,400,0,train,"NotoSansSinhala[wdth,wght].ttf",0
+373,Noto Sans Sinhala,notosanssinhala,bold,SANS_SERIF,700,0,train,"NotoSansSinhala[wdth,wght].ttf",0
+374,Bellota,bellota,regular,DISPLAY,400,0,train,Bellota-Regular.ttf,0
+375,Bellota,bellota,bold,DISPLAY,700,0,train,Bellota-Bold.ttf,0
+376,Bellota,bellota,italic,DISPLAY,400,1,train,Bellota-Italic.ttf,0
+377,Radio Canada,radiocanada,regular,SANS_SERIF,400,0,train,"RadioCanada[wdth,wght].ttf",0
+378,Radio Canada,radiocanada,bold,SANS_SERIF,700,0,train,"RadioCanada[wdth,wght].ttf",0
+379,Radio Canada,radiocanada,italic,SANS_SERIF,400,1,train,"RadioCanada-Italic[wdth,wght].ttf",0
+380,Poetsen One,poetsenone,regular,DISPLAY,400,0,train,PoetsenOne-Regular.ttf,0
+381,Momo Signature,momosignature,regular,SANS_SERIF,400,0,val,MomoSignature-Regular.ttf,0
+382,Biryani,biryani,regular,SANS_SERIF,400,0,train,Biryani-Regular.ttf,0
+383,Biryani,biryani,bold,SANS_SERIF,700,0,train,Biryani-Bold.ttf,0
+384,Bungee Spice,bungeespice,regular,DISPLAY,400,0,train,BungeeSpice-Regular.ttf,0
+385,Bodoni Moda SC,bodonimodasc,regular,SERIF,400,0,train,"BodoniModaSC[opsz,wght].ttf",0
+386,Bodoni Moda SC,bodonimodasc,bold,SERIF,700,0,train,"BodoniModaSC[opsz,wght].ttf",0
+387,Bodoni Moda SC,bodonimodasc,italic,SERIF,400,1,train,"BodoniModaSC-Italic[opsz,wght].ttf",0
+388,Suwannaphum,suwannaphum,regular,SERIF,400,0,val,Suwannaphum-Regular.ttf,0
+389,Suwannaphum,suwannaphum,bold,SERIF,700,0,val,Suwannaphum-Bold.ttf,0
+390,Edu SA Beginner,edusabeginner,regular,HANDWRITING,400,0,train,EduSABeginner[wght].ttf,0
+391,Edu SA Beginner,edusabeginner,bold,HANDWRITING,700,0,train,EduSABeginner[wght].ttf,0
+392,Langar,langar,regular,DISPLAY,400,0,train,Langar-Regular.ttf,0
+393,Qwigley,qwigley,regular,HANDWRITING,400,0,val,Qwigley-Regular.ttf,5
+394,Cossette Titre,cossettetitre,regular,SANS_SERIF,400,0,train,CossetteTitre-Regular.ttf,0
+395,Cossette Titre,cossettetitre,bold,SANS_SERIF,700,0,train,CossetteTitre-Bold.ttf,0
+396,Madimi One,madimione,regular,SANS_SERIF,400,0,train,MadimiOne-Regular.ttf,0
+397,Tillana,tillana,regular,DISPLAY,400,0,train,Tillana-Regular.ttf,0
+398,Tillana,tillana,bold,DISPLAY,700,0,train,Tillana-Bold.ttf,0
+399,Zen Maru Gothic,zenmarugothic,regular,SANS_SERIF,400,0,train,ZenMaruGothic-Regular.ttf,0
+400,Zen Maru Gothic,zenmarugothic,bold,SANS_SERIF,700,0,train,ZenMaruGothic-Bold.ttf,0
+401,Bitcount Prop Double,bitcountpropdouble,regular,DISPLAY,400,0,train,"BitcountPropDouble[CRSV,ELSH,ELXP,slnt,wght].ttf",0
+402,Bitcount Prop Double,bitcountpropdouble,bold,DISPLAY,700,0,train,"BitcountPropDouble[CRSV,ELSH,ELXP,slnt,wght].ttf",0
+403,Noto Sans Cham,notosanscham,regular,SANS_SERIF,400,0,val,NotoSansCham[wght].ttf,0
+404,Noto Sans Cham,notosanscham,bold,SANS_SERIF,700,0,val,NotoSansCham[wght].ttf,0
+405,Chicle,chicle,regular,DISPLAY,400,0,val,Chicle-Regular.ttf,0
+406,Bellefair,bellefair,regular,SERIF,400,0,val,Bellefair-Regular.ttf,0
+407,Whisper,whisper,regular,HANDWRITING,400,0,test,Whisper-Regular.ttf,3
+408,Epilogue,epilogue,regular,SANS_SERIF,400,0,test,Epilogue[wght].ttf,0
+409,Epilogue,epilogue,bold,SANS_SERIF,700,0,test,Epilogue[wght].ttf,0
+410,Epilogue,epilogue,italic,SANS_SERIF,400,1,test,Epilogue-Italic[wght].ttf,0
+411,Noto Sans Warang Citi,notosanswarangciti,regular,SANS_SERIF,400,0,train,NotoSansWarangCiti-Regular.ttf,0
+412,Tiro Telugu,tirotelugu,regular,SERIF,400,0,train,TiroTelugu-Regular.ttf,0
+413,Tiro Telugu,tirotelugu,italic,SERIF,400,1,train,TiroTelugu-Italic.ttf,0
+414,M PLUS Code Latin,mpluscodelatin,regular,SANS_SERIF,400,0,train,"MPLUSCodeLatin[wdth,wght].ttf",0
+415,M PLUS Code Latin,mpluscodelatin,bold,SANS_SERIF,700,0,train,"MPLUSCodeLatin[wdth,wght].ttf",0
+416,Gurajada,gurajada,regular,SANS_SERIF,400,0,test,Gurajada-Regular.ttf,0
+417,Noto Sans Yi,notosansyi,regular,SANS_SERIF,400,0,train,NotoSansYi-Regular.ttf,0
+418,Noto Sans Lycian,notosanslycian,regular,SANS_SERIF,400,0,train,NotoSansLycian-Regular.ttf,0
+419,Tapestry,tapestry,regular,HANDWRITING,400,0,train,Tapestry-Regular.ttf,0
+420,Darker Grotesque,darkergrotesque,regular,SANS_SERIF,400,0,train,DarkerGrotesque[wght].ttf,0
+421,Darker Grotesque,darkergrotesque,bold,SANS_SERIF,700,0,train,DarkerGrotesque[wght].ttf,0
+422,Open Sans,opensans,regular,SANS_SERIF,400,0,train,"OpenSans[wdth,wght].ttf",0
+423,Open Sans,opensans,bold,SANS_SERIF,700,0,train,"OpenSans[wdth,wght].ttf",0
+424,Open Sans,opensans,italic,SANS_SERIF,400,1,train,"OpenSans-Italic[wdth,wght].ttf",0
+425,Noto Sans Miao,notosansmiao,regular,SANS_SERIF,400,0,train,NotoSansMiao-Regular.ttf,0
+426,Metropolitan Line,metropolitanline,regular,SANS_SERIF,400,0,train,MetropolitanLine-Regular.ttf,0
+427,Protest Strike,proteststrike,regular,DISPLAY,400,0,train,ProtestStrike-Regular.ttf,0
+428,Zen Antique,zenantique,regular,SERIF,400,0,train,ZenAntique-Regular.ttf,0
+429,M PLUS U,mplusu,regular,SANS_SERIF,400,0,train,MPLUSU[wght].ttf,0
+430,M PLUS U,mplusu,bold,SANS_SERIF,700,0,train,MPLUSU[wght].ttf,0
+431,WDXL Lubrifont SC,wdxllubrifontsc,regular,SANS_SERIF,400,0,train,WDXLLubrifontSC-Regular.ttf,0
+432,Sacramento,sacramento,regular,HANDWRITING,400,0,val,Sacramento-Regular.ttf,9
+433,Noto Sans Oriya,notosansoriya,regular,SANS_SERIF,400,0,val,"NotoSansOriya[wdth,wght].ttf",0
+434,Noto Sans Oriya,notosansoriya,bold,SANS_SERIF,700,0,val,"NotoSansOriya[wdth,wght].ttf",0
+435,Dangrek,dangrek,regular,DISPLAY,400,0,train,Dangrek-Regular.ttf,0
+436,PT Serif,ptserif,regular,SERIF,400,0,val,PT_Serif-Web-Regular.ttf,0
+437,PT Serif,ptserif,bold,SERIF,700,0,val,PT_Serif-Web-Bold.ttf,0
+438,PT Serif,ptserif,italic,SERIF,400,1,val,PT_Serif-Web-Italic.ttf,0
+439,Bai Jamjuree,baijamjuree,regular,SANS_SERIF,400,0,train,BaiJamjuree-Regular.ttf,0
+440,Bai Jamjuree,baijamjuree,bold,SANS_SERIF,700,0,train,BaiJamjuree-Bold.ttf,0
+441,Bai Jamjuree,baijamjuree,italic,SANS_SERIF,400,1,train,BaiJamjuree-Italic.ttf,0
+442,Narnoor,narnoor,regular,SANS_SERIF,400,0,train,Narnoor-Regular.ttf,0
+443,Narnoor,narnoor,bold,SANS_SERIF,700,0,train,Narnoor-Bold.ttf,0
+444,Bitter,bitter,regular,SERIF,400,0,test,Bitter[wght].ttf,0
+445,Bitter,bitter,bold,SERIF,700,0,test,Bitter[wght].ttf,0
+446,Bitter,bitter,italic,SERIF,400,1,test,Bitter-Italic[wght].ttf,0
+447,Antic Didone,anticdidone,regular,SERIF,400,0,train,AnticDidone-Regular.ttf,0
+448,Sofia Sans Condensed,sofiasanscondensed,regular,SANS_SERIF,400,0,train,SofiaSansCondensed[wght].ttf,0
+449,Sofia Sans Condensed,sofiasanscondensed,bold,SANS_SERIF,700,0,train,SofiaSansCondensed[wght].ttf,0
+450,Sofia Sans Condensed,sofiasanscondensed,italic,SANS_SERIF,400,1,train,SofiaSansCondensed-Italic[wght].ttf,0
+451,Bonbon,bonbon,regular,HANDWRITING,400,0,train,Bonbon-Regular.ttf,4
+452,Suez One,suezone,regular,SERIF,400,0,train,SuezOne-Regular.ttf,0
+453,Spectral,spectral,regular,SERIF,400,0,test,Spectral-Regular.ttf,0
+454,Spectral,spectral,bold,SERIF,700,0,test,Spectral-Bold.ttf,0
+455,Spectral,spectral,italic,SERIF,400,1,test,Spectral-Italic.ttf,0
+456,Antonio,antonio,regular,DISPLAY,400,0,train,Antonio[wght].ttf,0
+457,Antonio,antonio,bold,DISPLAY,700,0,train,Antonio[wght].ttf,0
+458,Arvo,arvo,regular,SERIF,400,0,test,Arvo-Regular.ttf,0
+459,Arvo,arvo,bold,SERIF,700,0,test,Arvo-Bold.ttf,0
+460,Arvo,arvo,italic,SERIF,400,1,test,Arvo-Italic.ttf,0
+461,Odibee Sans,odibeesans,regular,DISPLAY,400,0,train,OdibeeSans-Regular.ttf,0
+462,Kavivanar,kavivanar,regular,HANDWRITING,400,0,train,Kavivanar-Regular.ttf,0
+463,Nosifer Caps,nosifercaps,regular,DISPLAY,400,0,train,NosiferCaps-Regular.ttf,20
+464,Gluten,gluten,regular,DISPLAY,400,0,train,"Gluten[slnt,wght].ttf",0
+465,Gluten,gluten,bold,DISPLAY,700,0,train,"Gluten[slnt,wght].ttf",0
+466,Noto Serif,notoserif,regular,SERIF,400,0,val,"NotoSerif[wdth,wght].ttf",0
+467,Noto Serif,notoserif,bold,SERIF,700,0,val,"NotoSerif[wdth,wght].ttf",0
+468,Noto Serif,notoserif,italic,SERIF,400,1,val,"NotoSerif-Italic[wdth,wght].ttf",0
+469,Vibur,vibur,regular,HANDWRITING,400,0,val,Vibur-Regular.ttf,3
+470,Emilys Candy,emilyscandy,regular,DISPLAY,400,0,train,EmilysCandy-Regular.ttf,0
+471,Sofadi One,sofadione,regular,DISPLAY,400,0,train,SofadiOne-Regular.ttf,0
+472,AR One Sans,aronesans,regular,SANS_SERIF,400,0,val,"AROneSans[ARRR,wght].ttf",0
+473,AR One Sans,aronesans,bold,SANS_SERIF,700,0,val,"AROneSans[ARRR,wght].ttf",0
+474,Uchen,uchen,regular,SERIF,400,0,test,Uchen-Regular.ttf,0
+475,Alan Sans,alansans,regular,SANS_SERIF,400,0,train,AlanSans[wght].ttf,0
+476,Alan Sans,alansans,bold,SANS_SERIF,700,0,train,AlanSans[wght].ttf,0
+477,IBM Plex Sans Condensed,ibmplexsanscondensed,regular,SANS_SERIF,400,0,test,IBMPlexSansCondensed-Regular.ttf,0
+478,IBM Plex Sans Condensed,ibmplexsanscondensed,bold,SANS_SERIF,700,0,test,IBMPlexSansCondensed-Bold.ttf,0
+479,IBM Plex Sans Condensed,ibmplexsanscondensed,italic,SANS_SERIF,400,1,test,IBMPlexSansCondensed-Italic.ttf,0
+480,Comme,comme,regular,SANS_SERIF,400,0,val,Comme[wght].ttf,0
+481,Comme,comme,bold,SANS_SERIF,700,0,val,Comme[wght].ttf,0
+482,Turret Road,turretroad,regular,DISPLAY,400,0,train,TurretRoad-Regular.ttf,0
+483,Turret Road,turretroad,bold,DISPLAY,700,0,train,TurretRoad-Bold.ttf,0
+484,Donegal One,donegalone,regular,SERIF,400,0,train,DonegalOne-Regular.ttf,0
+485,Wire One,wireone,regular,SANS_SERIF,400,0,train,WireOne-Regular.ttf,0
+486,BioRhyme,biorhyme,regular,SERIF,400,0,test,"BioRhyme[wdth,wght].ttf",0
+487,BioRhyme,biorhyme,bold,SERIF,700,0,test,"BioRhyme[wdth,wght].ttf",0
+488,Knewave,knewave,regular,DISPLAY,400,0,test,Knewave-Regular.ttf,0
+489,Monsieur La Doulaise,monsieurladoulaise,regular,HANDWRITING,400,0,test,MonsieurLaDoulaise-Regular.ttf,4
+490,Edu AU VIC WA NT Dots,eduauvicwantdots,regular,HANDWRITING,400,0,train,EduAUVICWANTDots[wght].ttf,0
+491,Edu AU VIC WA NT Dots,eduauvicwantdots,bold,HANDWRITING,700,0,train,EduAUVICWANTDots[wght].ttf,0
+492,Playpen Sans Arabic,playpensansarabic,regular,HANDWRITING,400,0,train,PlaypenSansArabic[wght].ttf,0
+493,Playpen Sans Arabic,playpensansarabic,bold,HANDWRITING,700,0,train,PlaypenSansArabic[wght].ttf,0
+494,Noto Serif Ahom,notoserifahom,regular,SERIF,400,0,train,NotoSerifAhom-Regular.ttf,0
+495,Quando,quando,regular,SERIF,400,0,train,Quando-Regular.ttf,0
+496,Noto Sans Anatolian Hieroglyphs,notosansanatolianhieroglyphs,regular,SANS_SERIF,400,0,val,NotoSansAnatolianHieroglyphs-Regular.ttf,0
+497,DM Mono,dmmono,regular,MONOSPACE,400,0,train,DMMono-Regular.ttf,0
+498,DM Mono,dmmono,italic,MONOSPACE,400,1,train,DMMono-Italic.ttf,0
+499,Princess Sofia,princesssofia,regular,HANDWRITING,400,0,train,PrincessSofia-Regular.ttf,9
+500,Noto Serif Sinhala,notoserifsinhala,regular,SERIF,400,0,val,"NotoSerifSinhala[wdth,wght].ttf",0
+501,Noto Serif Sinhala,notoserifsinhala,bold,SERIF,700,0,val,"NotoSerifSinhala[wdth,wght].ttf",0
+502,Grenze,grenze,regular,SERIF,400,0,train,Grenze[wght].ttf,0
+503,Grenze,grenze,bold,SERIF,700,0,train,Grenze[wght].ttf,0
+504,Grenze,grenze,italic,SERIF,400,1,train,Grenze-Italic[wght].ttf,0
+505,Archivo Black,archivoblack,regular,SANS_SERIF,400,0,train,ArchivoBlack-Regular.ttf,0
+506,Jaini Purva,jainipurva,regular,DISPLAY,400,0,train,JainiPurva-Regular.ttf,0
+507,Handjet,handjet,regular,DISPLAY,400,0,test,"Handjet[ELGR,ELSH,wght].ttf",0
+508,Handjet,handjet,bold,DISPLAY,700,0,test,"Handjet[ELGR,ELSH,wght].ttf",0
+509,Noto Sans Ethiopic,notosansethiopic,regular,SANS_SERIF,400,0,test,"NotoSansEthiopic[wdth,wght].ttf",0
+510,Noto Sans Ethiopic,notosansethiopic,bold,SANS_SERIF,700,0,test,"NotoSansEthiopic[wdth,wght].ttf",0
+511,Fruktur,fruktur,regular,DISPLAY,400,0,train,Fruktur-Regular.ttf,0
+512,Fruktur,fruktur,italic,DISPLAY,400,1,train,Fruktur-Italic.ttf,0
+513,Hanalei Fill,hanaleifill,regular,DISPLAY,400,0,train,HanaleiFill-Regular.ttf,0
+514,Snowburst One,snowburstone,regular,DISPLAY,400,0,train,SnowburstOne-Regular.ttf,0
+515,Imprima,imprima,regular,SANS_SERIF,400,0,train,Imprima-Regular.ttf,0
+516,Nanum Myeongjo,nanummyeongjo,regular,SERIF,400,0,test,NanumMyeongjo-Regular.ttf,0
+517,Nanum Myeongjo,nanummyeongjo,bold,SERIF,700,0,test,NanumMyeongjo-Bold.ttf,0
+518,Rubik Puddles,rubikpuddles,regular,DISPLAY,400,0,train,RubikPuddles-Regular.ttf,0
+519,Angkor,angkor,regular,DISPLAY,400,0,train,Angkor-Regular.ttf,0
+520,Noto Sans Kaithi,notosanskaithi,regular,SANS_SERIF,400,0,train,NotoSansKaithi-Regular.ttf,0
+521,Kaisei HarunoUmi,kaiseiharunoumi,regular,SERIF,400,0,train,KaiseiHarunoUmi-Regular.ttf,0
+522,Kaisei HarunoUmi,kaiseiharunoumi,bold,SERIF,700,0,train,KaiseiHarunoUmi-Bold.ttf,0
+523,Geist Pixel,geistpixel,regular,DISPLAY,400,0,val,GeistPixel[ELSH].ttf,0
+524,Geist Pixel,geistpixel,bold,DISPLAY,700,0,val,GeistPixel[ELSH].ttf,0
+525,Chokokutai,chokokutai,regular,DISPLAY,400,0,train,Chokokutai-Regular.ttf,0
+526,Licorice,licorice,regular,HANDWRITING,400,0,test,Licorice-Regular.ttf,3
+527,Paytone One,paytoneone,regular,SANS_SERIF,400,0,test,PaytoneOne-Regular.ttf,0
+528,Parisienne,parisienne,regular,HANDWRITING,400,0,train,Parisienne-Regular.ttf,9
+529,Afacad,afacad,regular,SANS_SERIF,400,0,test,Afacad[wght].ttf,0
+530,Afacad,afacad,bold,SANS_SERIF,700,0,test,Afacad[wght].ttf,0
+531,Afacad,afacad,italic,SANS_SERIF,400,1,test,Afacad-Italic[wght].ttf,0
+532,Gruppo,gruppo,regular,DISPLAY,400,0,test,Gruppo-Regular.ttf,0
+533,Noto Sans Canadian Aboriginal,notosanscanadianaboriginal,regular,SANS_SERIF,400,0,test,NotoSansCanadianAboriginal[wght].ttf,0
+534,Noto Sans Canadian Aboriginal,notosanscanadianaboriginal,bold,SANS_SERIF,700,0,test,NotoSansCanadianAboriginal[wght].ttf,0
+535,LXGW WenKai Mono TC,lxgwwenkaimonotc,regular,MONOSPACE,400,0,train,LXGWWenKaiMonoTC-Regular.ttf,0
+536,LXGW WenKai Mono TC,lxgwwenkaimonotc,bold,MONOSPACE,700,0,train,LXGWWenKaiMonoTC-Bold.ttf,0
+537,Stardos Stencil,stardosstencil,regular,DISPLAY,400,0,train,StardosStencil-Regular.ttf,0
+538,Stardos Stencil,stardosstencil,bold,DISPLAY,700,0,train,StardosStencil-Bold.ttf,0
+539,Averia Sans Libre,averiasanslibre,regular,DISPLAY,400,0,val,AveriaSansLibre-Regular.ttf,0
+540,Averia Sans Libre,averiasanslibre,bold,DISPLAY,700,0,val,AveriaSansLibre-Bold.ttf,0
+541,Averia Sans Libre,averiasanslibre,italic,DISPLAY,400,1,val,AveriaSansLibre-Italic.ttf,0
+542,Noto Sans Limbu,notosanslimbu,regular,SANS_SERIF,400,0,test,NotoSansLimbu-Regular.ttf,0
+543,Alkalami,alkalami,regular,SERIF,400,0,train,Alkalami-Regular.ttf,0
+544,Fondamento,fondamento,regular,HANDWRITING,400,0,train,Fondamento-Regular.ttf,0
+545,Fondamento,fondamento,italic,HANDWRITING,400,1,train,Fondamento-Italic.ttf,0
+546,Yuyu,yuyu,regular,HANDWRITING,400,0,train,Yuyu-Regular.ttf,0
+547,Lancelot,lancelot,regular,DISPLAY,400,0,train,Lancelot-Regular.ttf,6
+548,Engagement,engagement,regular,HANDWRITING,400,0,train,Engagement-Regular.ttf,0
+549,Pacifico,pacifico,regular,HANDWRITING,400,0,train,Pacifico-Regular.ttf,5
+550,Mina,mina,regular,SANS_SERIF,400,0,val,Mina-Regular.ttf,0
+551,Mina,mina,bold,SANS_SERIF,700,0,val,Mina-Bold.ttf,0
+552,Magra,magra,regular,SANS_SERIF,400,0,train,Magra-Regular.ttf,0
+553,Magra,magra,bold,SANS_SERIF,700,0,train,Magra-Bold.ttf,0
+554,Sawarabi Mincho,sawarabimincho,regular,SERIF,400,0,test,SawarabiMincho-Regular.ttf,0
+555,Hind Jalandhar,hindjalandhar,regular,SANS_SERIF,400,0,test,HindJalandhar-Regular.ttf,0
+556,Hind Jalandhar,hindjalandhar,bold,SANS_SERIF,700,0,test,HindJalandhar-Bold.ttf,0
+557,Noto Serif Tangut,notoseriftangut,regular,SERIF,400,0,val,NotoSerifTangut-Regular.ttf,0
+558,Birthstone,birthstone,regular,HANDWRITING,400,0,val,Birthstone-Regular.ttf,6
+559,Porter Sans Block,portersansblock,regular,DISPLAY,400,0,train,PorterSansBlock-Regular.ttf,4
+560,VT323,vt323,regular,MONOSPACE,400,0,val,VT323-Regular.ttf,0
+561,Imperial Script,imperialscript,regular,HANDWRITING,400,0,train,ImperialScript-Regular.ttf,4
+562,Pushster,pushster,regular,DISPLAY,400,0,train,Pushster-Regular.ttf,0
+563,Lobster,lobster,regular,DISPLAY,400,0,train,Lobster-Regular.ttf,0
+564,Libre Caslon Display,librecaslondisplay,regular,SERIF,400,0,train,LibreCaslonDisplay-Regular.ttf,0
+565,Betania Patmos GDL,betaniapatmosgdl,regular,HANDWRITING,400,0,val,BetaniaPatmosGDL-Regular.ttf,0
+566,Abel,abel,regular,SANS_SERIF,400,0,train,Abel-Regular.ttf,0
+567,Rubik Broken Fax,rubikbrokenfax,regular,DISPLAY,400,0,train,RubikBrokenFax-Regular.ttf,0
+568,Playfair Display SC,playfairdisplaysc,regular,SERIF,400,0,train,PlayfairDisplaySC-Regular.ttf,0
+569,Playfair Display SC,playfairdisplaysc,bold,SERIF,700,0,train,PlayfairDisplaySC-Bold.ttf,0
+570,Playfair Display SC,playfairdisplaysc,italic,SERIF,400,1,train,PlayfairDisplaySC-Italic.ttf,0
+571,Sonsie One,sonsieone,regular,DISPLAY,400,0,train,SonsieOne-Regular.ttf,2
+572,Texturina,texturina,regular,SERIF,400,0,train,"Texturina[opsz,wght].ttf",0
+573,Texturina,texturina,bold,SERIF,700,0,train,"Texturina[opsz,wght].ttf",0
+574,Texturina,texturina,italic,SERIF,400,1,train,"Texturina-Italic[opsz,wght].ttf",0
+575,Big Shoulders Stencil Display,bigshouldersstencildisplay,regular,DISPLAY,400,0,train,BigShouldersStencilDisplay[wght].ttf,0
+576,Big Shoulders Stencil Display,bigshouldersstencildisplay,bold,DISPLAY,700,0,train,BigShouldersStencilDisplay[wght].ttf,0
+577,Tenor Sans,tenorsans,regular,SANS_SERIF,400,0,train,TenorSans-Regular.ttf,0
+578,Anuphan,anuphan,regular,SANS_SERIF,400,0,train,Anuphan[wght].ttf,0
+579,Anuphan,anuphan,bold,SANS_SERIF,700,0,train,Anuphan[wght].ttf,0
+580,PT Sans,ptsans,regular,SANS_SERIF,400,0,test,PT_Sans-Web-Regular.ttf,0
+581,PT Sans,ptsans,bold,SANS_SERIF,700,0,test,PT_Sans-Web-Bold.ttf,0
+582,PT Sans,ptsans,italic,SANS_SERIF,400,1,test,PT_Sans-Web-Italic.ttf,0
+583,Gabriela,gabriela,regular,SERIF,400,0,test,Gabriela-Regular.ttf,0
+584,Crimson Text,crimsontext,regular,SERIF,400,0,train,CrimsonText-Regular.ttf,0
+585,Crimson Text,crimsontext,bold,SERIF,700,0,train,CrimsonText-Bold.ttf,0
+586,Crimson Text,crimsontext,italic,SERIF,400,1,train,CrimsonText-Italic.ttf,0
+587,Source Sans 3,sourcesans3,regular,SANS_SERIF,400,0,train,SourceSans3[wght].ttf,0
+588,Source Sans 3,sourcesans3,bold,SANS_SERIF,700,0,train,SourceSans3[wght].ttf,0
+589,Source Sans 3,sourcesans3,italic,SANS_SERIF,400,1,train,SourceSans3-Italic[wght].ttf,0
+590,Libre Baskerville,librebaskerville,regular,SERIF,400,0,train,LibreBaskerville[wght].ttf,0
+591,Libre Baskerville,librebaskerville,bold,SERIF,700,0,train,LibreBaskerville[wght].ttf,0
+592,Libre Baskerville,librebaskerville,italic,SERIF,400,1,train,LibreBaskerville-Italic[wght].ttf,0
+593,Noto Sans Chorasmian,notosanschorasmian,regular,SANS_SERIF,400,0,train,NotoSansChorasmian-Regular.ttf,0
+594,Erica One,ericaone,regular,DISPLAY,400,0,val,EricaOne-Regular.ttf,0
+595,Be Vietnam Pro,bevietnampro,regular,SANS_SERIF,400,0,val,BeVietnamPro-Regular.ttf,0
+596,Be Vietnam Pro,bevietnampro,bold,SANS_SERIF,700,0,val,BeVietnamPro-Bold.ttf,0
+597,Be Vietnam Pro,bevietnampro,italic,SANS_SERIF,400,1,val,BeVietnamPro-Italic.ttf,0
+598,Anek Odia,anekodia,regular,SANS_SERIF,400,0,train,"AnekOdia[wdth,wght].ttf",0
+599,Anek Odia,anekodia,bold,SANS_SERIF,700,0,train,"AnekOdia[wdth,wght].ttf",0
+600,Flow Circular,flowcircular,regular,DISPLAY,400,0,train,FlowCircular-Regular.ttf,0
+601,Matemasie,matemasie,regular,SANS_SERIF,400,0,train,Matemasie-Regular.ttf,0
+602,Share,share,regular,SANS_SERIF,400,0,train,Share-Regular.ttf,0
+603,Share,share,bold,SANS_SERIF,700,0,train,Share-Bold.ttf,0
+604,Share,share,italic,SANS_SERIF,400,1,train,Share-Italic.ttf,0
+605,Joti One,jotione,regular,DISPLAY,400,0,train,JotiOne-Regular.ttf,0
+606,Charmonman,charmonman,regular,HANDWRITING,400,0,train,Charmonman-Regular.ttf,8
+607,Charmonman,charmonman,bold,HANDWRITING,700,0,train,Charmonman-Bold.ttf,8
+608,Noto Sans Buhid,notosansbuhid,regular,SANS_SERIF,400,0,train,NotoSansBuhid-Regular.ttf,0
+609,Ranga,ranga,regular,DISPLAY,400,0,val,Ranga-Regular.ttf,0
+610,Ranga,ranga,bold,DISPLAY,700,0,val,Ranga-Bold.ttf,0
+611,Bree Serif,breeserif,regular,SERIF,400,0,val,BreeSerif-Regular.ttf,0
+612,Otomanopee One,otomanopeeone,regular,SANS_SERIF,400,0,train,OtomanopeeOne-Regular.ttf,0
+613,Text Me One,textmeone,regular,SANS_SERIF,400,0,test,TextMeOne-Regular.ttf,0
+614,Stint Ultra Expanded,stintultraexpanded,regular,SERIF,400,0,train,StintUltraExpanded-Regular.ttf,2
+615,Sriracha,sriracha,regular,HANDWRITING,400,0,test,Sriracha-Regular.ttf,0
+616,Pliant,pliant,regular,SANS_SERIF,400,0,train,"Pliant[wdth,wght].ttf",0
+617,Pliant,pliant,bold,SANS_SERIF,700,0,train,"Pliant[wdth,wght].ttf",0
+618,Pliant,pliant,italic,SANS_SERIF,400,1,train,"Pliant-Italic[wdth,wght].ttf",0
+619,Parastoo,parastoo,regular,SERIF,400,0,train,Parastoo[wght].ttf,0
+620,Parastoo,parastoo,bold,SERIF,700,0,train,Parastoo[wght].ttf,0
+621,Alumni Sans Collegiate One SC,alumnisanscollegiateonesc,regular,DISPLAY,400,0,train,AlumniSansCollegiateOneSC-Regular.ttf,0
+622,Alumni Sans Collegiate One SC,alumnisanscollegiateonesc,italic,DISPLAY,400,1,train,AlumniSansCollegiateOneSC-Italic.ttf,0
+623,Merienda,merienda,regular,HANDWRITING,400,0,train,Merienda[wght].ttf,0
+624,Merienda,merienda,bold,HANDWRITING,700,0,train,Merienda[wght].ttf,0
+625,Reddit Sans Condensed,redditsanscondensed,regular,SANS_SERIF,400,0,train,RedditSansCondensed[wght].ttf,0
+626,Reddit Sans Condensed,redditsanscondensed,bold,SANS_SERIF,700,0,train,RedditSansCondensed[wght].ttf,0
+627,Noto Sans Kawi,notosanskawi,regular,SANS_SERIF,400,0,test,NotoSansKawi[wght].ttf,0
+628,Noto Sans Kawi,notosanskawi,bold,SANS_SERIF,700,0,test,NotoSansKawi[wght].ttf,0
+629,Ruwudu,ruwudu,regular,SERIF,400,0,train,Ruwudu-Regular.ttf,0
+630,Ruwudu,ruwudu,bold,SERIF,700,0,train,Ruwudu-Bold.ttf,0
+631,Edu TAS Beginner,edutasbeginner,regular,HANDWRITING,400,0,val,EduTASBeginner[wght].ttf,0
+632,Edu TAS Beginner,edutasbeginner,bold,HANDWRITING,700,0,val,EduTASBeginner[wght].ttf,0
+633,Noto Sans Inscriptional Parthian,notosansinscriptionalparthian,regular,SANS_SERIF,400,0,train,NotoSansInscriptionalParthian-Regular.ttf,0
+634,Lateef,lateef,regular,SERIF,400,0,train,Lateef-Regular.ttf,0
+635,Lateef,lateef,bold,SERIF,700,0,train,Lateef-Bold.ttf,0
+636,Noto Sans Adlam,notosansadlam,regular,SANS_SERIF,400,0,train,NotoSansAdlam[wght].ttf,0
+637,Noto Sans Adlam,notosansadlam,bold,SANS_SERIF,700,0,train,NotoSansAdlam[wght].ttf,0
+638,Redaction,redaction,regular,SERIF,400,0,test,Redaction-Regular.ttf,0
+639,Redaction,redaction,bold,SERIF,700,0,test,Redaction-Bold.ttf,0
+640,Redaction,redaction,italic,SERIF,400,1,test,Redaction-Italic.ttf,0
+641,Kadwa,kadwa,regular,SERIF,400,0,train,Kadwa-Regular.ttf,0
+642,Kadwa,kadwa,bold,SERIF,700,0,train,Kadwa-Bold.ttf,0
+643,Shrikhand,shrikhand,regular,DISPLAY,400,0,train,Shrikhand-Regular.ttf,0
+644,Jua,jua,regular,SANS_SERIF,400,0,test,Jua-Regular.ttf,0
+645,Libertinus Sans,libertinussans,regular,SANS_SERIF,400,0,train,LibertinusSans-Regular.ttf,0
+646,Libertinus Sans,libertinussans,bold,SANS_SERIF,700,0,train,LibertinusSans-Bold.ttf,0
+647,Libertinus Sans,libertinussans,italic,SANS_SERIF,400,1,train,LibertinusSans-Italic.ttf,0
+648,Ojuju,ojuju,regular,SANS_SERIF,400,0,train,Ojuju[wght].ttf,0
+649,Ojuju,ojuju,bold,SANS_SERIF,700,0,train,Ojuju[wght].ttf,0
+650,Balthazar,balthazar,regular,SERIF,400,0,train,Balthazar-Regular.ttf,0
+651,Paprika,paprika,regular,DISPLAY,400,0,val,Paprika-Regular.ttf,0
+652,Sedan SC,sedansc,regular,SERIF,400,0,train,SedanSC-Regular.ttf,0
+653,Noto Sans Cypriot,notosanscypriot,regular,SANS_SERIF,400,0,test,NotoSansCypriot-Regular.ttf,0
+654,Edu VIC WA NT Beginner,eduvicwantbeginner,regular,HANDWRITING,400,0,train,EduVICWANTBeginner[wght].ttf,0
+655,Edu VIC WA NT Beginner,eduvicwantbeginner,bold,HANDWRITING,700,0,train,EduVICWANTBeginner[wght].ttf,0
+656,Alike,alike,regular,SERIF,400,0,train,Alike-Regular.ttf,0
+657,Allerta,allerta,regular,SANS_SERIF,400,0,train,Allerta-Regular.ttf,0
+658,Atkinson Hyperlegible Next,atkinsonhyperlegiblenext,regular,SANS_SERIF,400,0,val,AtkinsonHyperlegibleNext[wght].ttf,0
+659,Atkinson Hyperlegible Next,atkinsonhyperlegiblenext,bold,SANS_SERIF,700,0,val,AtkinsonHyperlegibleNext[wght].ttf,0
+660,Atkinson Hyperlegible Next,atkinsonhyperlegiblenext,italic,SANS_SERIF,400,1,val,AtkinsonHyperlegibleNext-Italic[wght].ttf,0
+661,Puppies Play,puppiesplay,regular,HANDWRITING,400,0,val,PuppiesPlay-Regular.ttf,0
+662,Public Sans,publicsans,regular,SANS_SERIF,400,0,train,PublicSans[wght].ttf,0
+663,Public Sans,publicsans,bold,SANS_SERIF,700,0,train,PublicSans[wght].ttf,0
+664,Public Sans,publicsans,italic,SANS_SERIF,400,1,train,PublicSans-Italic[wght].ttf,0
+665,Marcellus SC,marcellussc,regular,SERIF,400,0,train,MarcellusSC-Regular.ttf,0
