@@ -81,6 +81,9 @@ per column of `data/fonts.csv`. Load it with `common.load_dataset(split="train")
 | `analyze_latents.py` | Q1/Q2: linear probes, single-dim correlations and MIG for every run vs PCA / FA; attribute-vector traversals |
 | `eval_fewshot.py` | Q3: generate the alphabet of test fonts from k given letters; VAE vs PCA, nearest font, mean font |
 | `results/` | small CSV files with every number in the tables below |
+| `report_figures.py` | every figure (`report/figures/`) and result table (`report/tables/*.tex`) of the written report, from `results/` and `checkpoints/` |
+| `report/` | the written report in LaTeX (`main.tex`, `refs.bib`) |
+| `make_submission.py` | builds the upload package in `submission/`: report PDF, LaTeX source zip (checked to compile on its own), code zip, slides |
 
 ## Results so far
 
@@ -267,6 +270,18 @@ Kaggle T4/P100 should be faster. For the sweep, loop over `--beta 0.5 1 2 4 8` Ã
 checkpoints apart. `python vae_figures.py checkpoints/<name>.pt` redraws figures
 and numbers for any checkpoint (e.g. one downloaded from Kaggle).
 
+## Report
+
+The written report is `report/main.tex`. After the experiments above:
+
+```bash
+python report_figures.py        # figures and tables of the report (about 2 min on CPU)
+python make_submission.py       # report PDF + source zip + code zip + slides in submission/
+```
+
+`make_submission.py` needs a LaTeX engine: [Tectonic](https://tectonic-typesetting.github.io)
+(one executable, fetches the packages it needs) or `latexmk` from TeX Live / MiKTeX.
+
 ## Hardware
 
 The baselines run on a laptop CPU in a few minutes. The VAE runs on CPU, on any
@@ -287,4 +302,4 @@ python -m venv .venv
 1. Longer runs (300 epochs) of the best settings (Î² = 1 and 16, and the few-shot
    training), to see how much the VAE still gains over PCA.
 2. A perceptual metric next to MSE (MSE favours blurry averages).
-3. Report, talk, and a clean reproducible run script.
+3. A human evaluation of generated fonts.

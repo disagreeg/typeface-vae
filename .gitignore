@@ -19,3 +19,8 @@ logs/
 
 # Rendered glyph array (9.6 MB): rebuild with python prepare_data.py
 data/glyphs64.npz
+
+# Upload package built by make_submission.py
+submission/
+# LaTeX build output
+report/*.pdf

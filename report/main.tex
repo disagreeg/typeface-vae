@@ -1,0 +1,836 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{url}
+\usepackage{tabularx}
+\usepackage[section]{placeins}  % floats stay in their own section
+
+\setcitestyle{authoryear,round}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{totalnumber}{5}
+\setcounter{topnumber}{3}
+\graphicspath{{figures/}}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vz}{\mathbf{z}}
+\newcommand{\vmu}{\boldsymbol{\mu}}
+\makeatletter
+\newcommand{\inputtable}[1]{\@@input #1 }  % primitive \input: works inside tabular
+\makeatother
+
+% ---- team: fill in the e-mail addresses ------------------------------------------------
+\newcommand{\emailA}{\texttt{EMAIL OF GRIGOR}}
+\newcommand{\emailB}{\texttt{EMAIL OF ANAHIT}}
+
+\title{\vspace{-1.2cm}\textbf{A Continuous Space of Typefaces\\ Learned from Open Fonts}\\[4pt]
+\large Machine Learning II, final project report: catalogue project 28}
+\author{Grigor Martirosyan\thanks{\emailA} \and Anahit Mkrtchyan\thanks{\emailB}\\[2pt]
+\normalsize Yerevan State University}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Fonts are usually sorted into hand-made categories such as serif or script, but
+designers often want something in between, or a font continued from a few letters. We
+ask whether one learned vector per font gives such a continuous space, how the KL
+weight $\beta$ of a variational autoencoder (VAE) shapes it, and how it compares with
+linear models. We render the 52 Latin letters of 666 fonts from 400 open-licensed
+Google Fonts families as $64\times64$ images, split by family into 456 training, 103
+validation and 107 test fonts. Our font-level $\beta$-VAE averages a CNN over any subset
+of a font's letters and decodes all 52 with a letter-conditioned decoder. We compare it
+with principal component analysis (PCA), varimax-rotated factor analysis (FA) and
+Bayesian PCA over seven values of $\beta$, three seeds and four ablations. On test
+fonts the VAE matches PCA with the same 32 numbers (pixel error $0.0100\pm0.0002$
+against $0.0096$). Raising $\beta$ from 1 to 64 shrinks the code to about 6 informative
+dimensions for 11\,\% more error, but the mutual information gap stays below rotated FA
+($0.15\pm0.05$ against $0.22$). From four letters the VAE draws the other 48 with error
+$0.0134\pm0.0005$; without hidden letters during training this rises to
+$0.0385\pm0.0034$, and Bayesian PCA is better on pixel error for every number of given
+letters. A nonlinear space of fonts is easy to learn, but clean single axes and
+few-shot accuracy do not come for free.
+\end{abstract}
+
+\noindent\textbf{Keywords:} variational autoencoder, $\beta$-VAE, typefaces,
+disentanglement, principal component analysis, few-shot generation
+
+% =========================================================================================
+\section{Introduction}\label{sec:intro}
+
+A typeface is a coherent set of letter shapes: weight, slant, contrast, serifs and
+width change together across all letters. Designers and font tools describe fonts
+with a handful of discrete categories (serif, sans serif, display, handwriting,
+monospace), yet the space of possible fonts is continuous. A model that maps every
+font to one point of a smooth low-dimensional space, and every point back to a
+whole alphabet, would allow interpolation between fonts, search by similarity, and
+completion of a font from a few letters drawn by a designer
+\citep{campbell2014,azadi2018}.
+
+Linear latent-variable models such as PCA \citep{pearson1901} and factor analysis
+\citep{rubin1982} give such a space at once, but they can only add and subtract
+images, so points between fonts decode to blends with double edges. Variational
+autoencoders \citep{kingma2014vae,rezende2014} learn a nonlinear decoder, and the
+$\beta$-VAE \citep{higgins2017} claims that a larger weight on the KL term makes
+single latent dimensions correspond to single factors of variation. Whether this
+holds for fonts, and whether it beats a rotated linear model, is an empirical
+question. This project, entry 28 of the course catalogue, studies three questions:
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2em]
+\item Train a convolutional VAE on rendered letters from hundreds of font families.
+  Which latent directions correspond to weight, slant and serifs, and how does the
+  KL weight $\beta$ change their interpretability?
+\item Compare the VAE latent space with PCA and factor analysis of the same glyph
+  images. What does the nonlinear model capture that the linear ones cannot?
+\item Can a model conditioned on a few letters of an unseen font generate the rest
+  of the alphabet in the same style, and how should this be evaluated?
+\end{enumerate}
+
+\paragraph{Contributions.}
+(i) A reproducible data set of 34,632 letter images from 666 open fonts, split by
+family. (ii) A font-level $\beta$-VAE whose set encoder reads any subset of letters,
+so that one network both encodes whole fonts and completes partial ones.
+(iii) A comparison with PCA, varimax-rotated FA and Bayesian PCA on the same inputs,
+with three seeds per setting, a $\beta$ sweep and four ablations. (iv) An honest
+negative result: $\beta$ compresses the code but does not give cleaner single axes
+than a rotated linear model, and Bayesian PCA is a strong few-shot baseline.
+
+\paragraph{Road map.}
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:data} describes the
+data and the linear baselines, Section~\ref{sec:method} the model and the
+experimental protocol, Section~\ref{sec:results} the results, and
+Sections~\ref{sec:discussion} and~\ref{sec:conclusion} answer the questions and list
+limitations. Appendix~\ref{app:repro} explains how to reproduce every number.
+
+% =========================================================================================
+\section{Literature review}\label{sec:related}
+
+\paragraph{Linear latent models.}
+PCA \citep{pearson1901} finds the subspace of maximal variance and gives the best
+rank-$d$ reconstruction in squared error. Probabilistic PCA \citep{tipping1999}
+writes it as a Gaussian latent-variable model, which allows a principled posterior
+over the latent code from a subset of the observed variables: we use this to
+complete fonts from a few letters. Factor analysis \citep{rubin1982} models the
+covariance with a per-variable noise term, and its factors can be rotated without
+changing the fit; varimax \citep{kaiser1958} chooses the rotation that makes each
+factor load on few variables, the classical route to interpretable axes. These
+models are fast, exact and stable, but decode only linear combinations of images.
+
+\paragraph{Variational autoencoders and disentanglement.}
+The VAE \citep{kingma2014vae,rezende2014} fits a nonlinear decoder $p(\vx\mid\vz)$ and
+an amortised encoder $q(\vz\mid\vx)$ by maximising the evidence lower bound.
+\citet{higgins2017} scale the KL term by $\beta>1$ and report more interpretable,
+``disentangled'' dimensions; KL annealing \citep{bowman2016} avoids early posterior
+collapse. \citet{chen2018} propose the mutual information gap (MIG) to measure
+whether one dimension carries one factor. \citet{locatello2019} show that
+unsupervised disentanglement is not identifiable without inductive biases and that
+scores vary strongly with the random seed, which is why we report every setting over
+several seeds. Our encoder must read a variable number of letters; averaging
+per-element features is the permutation-invariant construction of Deep Sets
+\citep{zaheer2017}, and the Neural Statistician \citep{edwards2017} uses it to learn
+one latent vector per data set, as we learn one per font.
+
+\paragraph{Spaces of fonts.}
+\citet{tenenbaum2000} separate style (the font) from content (the letter) with
+bilinear models, an early example of a font-level code. \citet{campbell2014} learn a
+manifold of fonts from glyph outlines with a Gaussian-process latent-variable model
+and use it for interpolation and editing. \citet{azadi2018} generate the remaining
+letters of a font from a few examples with a conditional GAN, and
+\citet{lopes2019} learn a VAE latent space of vector fonts with a sequence decoder.
+
+\paragraph{Position of this work.}
+GAN and vector models produce sharper letters than ours, but they are evaluated
+without a linear baseline, with one seed, and mostly qualitatively. We keep the
+model simple (raster images, a small convolutional VAE) and instead compare it, on
+the same rendered data and the same metrics, with PCA, rotated FA and Bayesian PCA,
+across $\beta$, seeds and ablations. The question is not whether a deep model can
+draw fonts, but what it adds over a linear one.
+
+% =========================================================================================
+\section{Data}\label{sec:data}
+
+\subsection{Source and access}
+All fonts come from the official Google Fonts repository \citep{googlefonts}, folder
+\texttt{ofl/}, at the fixed commit \texttt{97b86ff6f3}. Every font there is released
+under the SIL Open Font License \citep{ofl}, which allows use and redistribution, so
+the data can be rebuilt by anyone: \texttt{prepare\_data.py} downloads the font files
+(about 350\,MB) and renders them in about one minute. The rendered array is not
+uploaded with the code. Table~\ref{tab:data} summarises the data.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The rendered data set. Labels are used only for evaluation, never for training.}
+\label{tab:data}
+\begin{tabular}{ll}
+\toprule
+Property & Value \\
+\midrule
+Source & google/fonts, \texttt{ofl/}, commit \texttt{97b86ff6f3}, SIL OFL 1.1 \\
+Families & 400, sampled with seed 0 from the 2,025 families in \texttt{ofl/} \\
+Fonts & 666: 400 regular, 187 bold, 79 italic \\
+Images & 52 letters per font (A--Z, a--z), $64\times64$ grey, ink in $[0,1]$; 34,632 in total \\
+Split (by family) & 70/15/15\,\%: 456 train, 103 validation, 107 test fonts \\
+Categories (train) & sans serif 202, serif 111, display 79, handwriting 51, monospace 13 \\
+Categories (test) & sans serif 48, serif 41, display 10, handwriting 8, monospace 0 \\
+Evaluation labels & bold (weight $\ge700$), italic, serif, handwriting \\
+Missing values & none (families without all 52 letters are excluded) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cleaning and preprocessing}
+Every decision below changes the data, so we list it with its reason.
+\begin{itemize}
+\item \textbf{Family filter.} A family is kept only if it supports Latin and has
+  glyphs for all 52 letters, so that every font has a complete alphabet and no value
+  is missing. Families are sampled at random (seed 0) rather than taken
+  alphabetically, to avoid biasing the style mix.
+\item \textbf{Styles.} Each family contributes its regular style and, when present,
+  its bold and italic styles. Bold is read from the \texttt{-Bold} file or set on the
+  \texttt{wght} axis of variable fonts at 700.
+\item \textbf{Common geometry.} Each font is scaled so that the cap height of
+  ``H'' is half the image height, all letters share one baseline at 72\,\% of the
+  height and are centred horizontally. Without this, fonts would differ mostly in
+  size and position rather than in style.
+\item \textbf{Overflow.} Letters that would leave the image (long swashes, very wide
+  letters) are scaled down individually; this affects 226 of the 34,632 glyphs
+  (0.65\,\%).
+\item \textbf{Anti-aliasing.} Letters are rendered at $4\times$ resolution and
+  downsampled, so edges keep grey values. Pixels are stored as ink intensity in
+  $[0,1]$ (1 = full ink), which suits the Bernoulli likelihood of the VAE.
+\item \textbf{Split by family.} The split is made at family level, so that no style
+  of a test family (for example its bold) is seen in training; a split by font would
+  leak the family's design into the test set. No statistic is fitted on validation
+  or test fonts.
+\end{itemize}
+
+\subsection{Exploratory analysis}
+Figure~\ref{fig:data} shows the data. The ten random training fonts in panel (a)
+already show the variation the model has to capture: weight, slant, serifs, width and
+script forms. The mean letters in panel (b) are sharp at the stems and blurred
+elsewhere, which tells us that most fonts agree on the skeleton of each letter and
+differ in the details. The categories are unbalanced (panel c): sans serif fonts are
+44\,\% of the training set and monospace fonts only 3\,\%; the test set has no
+monospace font and only 8 handwriting fonts, which makes handwriting results noisy.
+The ink coverage (panel d), a proxy for weight, is right-skewed with a long tail of
+heavy display faces.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{data_overview.pdf}
+\caption{The training data. (a) Ten random training fonts, letters A a B b G g Q q R r S s.
+(b) Mean image of every letter over the 456 training fonts. (c) Number of training fonts per
+Google Fonts category. (d) Histogram of the mean ink coverage per font, in percent of the pixels.}
+\label{fig:data}
+\end{figure}
+
+\subsection{Linear baselines}\label{sec:baselines}
+Following the course plan, we finish the exploration with PCA and factor analysis,
+fitted on the training fonts and evaluated on the test fonts.
+
+\paragraph{Glyph level.} Treating each letter image as one sample of 4,096 pixels,
+Table~\ref{tab:glyph} gives the test reconstruction error. PCA is the best linear
+reconstruction by construction. FA is worse for two reasons that the two FA rows
+separate: its subspace explains correlations rather than variance, and its
+posterior mean shrinks noisy pixels towards the mean, which stops improving after
+$d=64$.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Glyph-level linear baselines: test MSE per pixel (pixels in $[0,1]$, lower is better)
+for $d$ numbers per letter image. Deterministic fits (seed 0); printed by
+\texttt{baseline\_pca.py} and \texttt{baseline\_fa.py}.}
+\label{tab:glyph}
+\begin{tabular}{lcccccc}
+\toprule
+$d$ & 2 & 8 & 16 & 32 & 64 & 128 \\
+\midrule
+PCA & \textbf{0.0329} & \textbf{0.0213} & \textbf{0.0159} & \textbf{0.0107} & \textbf{0.0068} & \textbf{0.0039} \\
+FA, posterior mean $\E[\vz\mid\vx]$ & 0.0401 & 0.0290 & 0.0222 & 0.0185 & 0.0169 & 0.0169 \\
+FA, projection on its subspace & 0.0385 & 0.0260 & 0.0200 & 0.0156 & 0.0125 & 0.0082 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Font level.} Our questions are about fonts, so the main baselines treat one
+font, all 52 letters ($52\times4096=212{,}992$ pixels), as one sample.
+Figure~\ref{fig:pca} shows font-level PCA. The spectrum decays slowly: the first
+component explains 17.4\,\% of the variance and 50 components about 73\,\%. The first
+two components already separate handwriting (left) from the rest without seeing the
+labels, and walking along PC\,1 changes mostly weight. With 32 components the test
+error is 0.0096 per pixel, the reference value for the VAE.
+
+FA on 212,992 pixels with 456 fonts is ill-posed (near-constant border pixels get
+almost zero noise variance and dominate the fit), so we fit it on the first 64 PCA
+scores, which keep 77\,\% of the variance, and rotate the loadings with varimax in
+pixel space. Table~\ref{tab:fa} and Figure~\ref{fig:fa} show the effect of the
+rotation: italic and serifs each move onto one factor, with clearly higher
+correlation than any single principal component. ``Bold'' stays weak for every model
+because the label is relative to the family: the regular style of a heavy display
+face is heavier than the bold of a thin one.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{pca_baseline.pdf}
+\caption{Font-level PCA on the training fonts. (a) Variance explained by each of the first 50
+components (bars, left axis) and cumulative (line, right axis), in percent. (b) Training fonts on
+the first two components, coloured by Google Fonts category, which PCA does not use.
+(c) The mean font moved along each of the first three components, in standard deviations of
+that component's score, letters R, a, g, H, n.}
+\label{fig:pca}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Font level, 8 components: best absolute correlation of a single component with each
+label on the training fonts (the component in brackets). Higher means one axis carries the label.}
+\label{tab:fa}
+\begin{tabular}{lcc}
+\toprule
+Label & PCA & FA + varimax \\
+\midrule
+bold & \textbf{0.45} (PC1) & 0.44 (F2) \\
+italic & 0.57 (PC6) & \textbf{0.73} (F5) \\
+serif & 0.72 (PC4) & \textbf{0.77} (F4) \\
+handwriting & 0.43 (PC1) & \textbf{0.46} (F1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fa_baseline.pdf}
+\caption{Font-level factor analysis with 8 varimax-rotated factors (training fonts). Each row moves
+the mean font along the factor most correlated with one label, from $-2$ to $+2$ (factors have unit
+variance), letters R, a, g, H, n; the row label gives the factor and its absolute correlation $|r|$
+with the label. A minus sign means the factor was flipped so that right is ``more of the label''.}
+\label{fig:fa}
+\end{figure}
+
+% =========================================================================================
+\section{Methodology}\label{sec:method}
+
+\subsection{Notation}
+A font is $\vx=(\vx_1,\dots,\vx_{52})$, where $\vx_l\in[0,1]^{64\times64}$ is the image
+of letter $l$ (ink intensity). $S\subseteq\{1,\dots,52\}$ is the set of letters given to
+the encoder, $\vz\in\mathbb{R}^{d_z}$ the font's latent code ($d_z=32$ unless stated),
+and $\sigma(\cdot)$ the logistic function.
+
+\subsection{Font-level VAE}
+\paragraph{Model.} The prior is $p(\vz)=\mathcal{N}(\mathbf{0},I)$. Given $\vz$, every
+pixel $j$ of letter $l$ is an independent Bernoulli variable,
+\begin{equation}
+p(\vx\mid\vz)=\prod_{l=1}^{52}\prod_{j=1}^{4096}
+\pi_{lj}^{\,x_{lj}}(1-\pi_{lj})^{1-x_{lj}},\qquad \pi_{l}=\sigma\big(g_\theta(\vz,e^{\mathrm{dec}}_l)\big),
+\label{eq:lik}
+\end{equation}
+where $g_\theta$ is the decoder and $e^{\mathrm{dec}}_l\in\mathbb{R}^{32}$ a learned
+embedding of the letter. The grey values in $[0,1]$ act as soft targets.
+
+\paragraph{Set encoder.} The same CNN $f_\phi$ reads every given letter together
+with its letter embedding, and the features are averaged over the given letters,
+\begin{equation}
+\mathbf{h}(S)=\frac{1}{|S|}\sum_{l\in S} f_\phi(\vx_l,e^{\mathrm{enc}}_l),\qquad
+q_\phi(\vz\mid\vx_S)=\mathcal{N}\big(\vmu(\mathbf{h}),\operatorname{diag}\boldsymbol{\sigma}^2(\mathbf{h})\big).
+\label{eq:enc}
+\end{equation}
+The mean makes the encoder independent of the order and number of letters
+\citep{zaheer2017}, so one network encodes a font from 52 letters or from one.
+Figure~\ref{fig:model} shows the architecture.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.05cm, text width=2.05cm, fill=gray!8},
+  zbox/.style={box, fill=red!12, draw=red!60!black},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (in) {any letters of one font, $|S|\in\{1..52\}$, $64{\times}64$};
+\node[box, right=0.45cm of in] (cnn) {CNN $f_\phi$ per letter, + letter embedding};
+\node[box, right=0.45cm of cnn] (avg) {mean over the given letters $\mathbf{h}(S)$};
+\node[zbox, right=0.45cm of avg] (z) {$\vz\sim\mathcal{N}(\vmu,\boldsymbol{\sigma}^2)$, 32 numbers};
+\node[box, right=0.45cm of z] (dec) {decoder $g_\theta(\vz,e_l)$ for each letter $l$};
+\node[box, right=0.45cm of dec] (out) {all 52 letters in that style};
+\foreach \a/\b in {in/cnn,cnn/avg,avg/z,z/dec,dec/out} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{The font-level VAE. The encoder sees a subset $S$ of a font's letters (during training
+a random one, Section~\ref{sec:training}); the loss always asks for all 52 letters back.}
+\label{fig:model}
+\end{figure}
+
+\paragraph{Architecture.} With base width $w=32$, $f_\phi$ has four stride-2
+convolutions ($4\times4$ kernels, $w,2w,4w,8w$ channels, batch normalisation
+\citep{ioffe2015}, leaky ReLU with slope 0.2) from $64\times64$ to $4\times4$, followed
+by two fully connected layers of 256 units; a two-layer head maps $\mathbf{h}$ to
+$(\vmu,\log\boldsymbol{\sigma}^2)$, with $\log\boldsymbol\sigma^2$ clipped to
+$[-10,10]$. The decoder mirrors it: two fully connected layers ($d_z+32\to512\to
+8w\cdot16$) and four transposed convolutions back to $64\times64$ logits. The model has
+4.72\,M parameters at $d_z=32$.
+
+\paragraph{Objective.} For one font and a given set $S$, we minimise the negative
+$\beta$-weighted evidence lower bound \citep{kingma2014vae,higgins2017}
+\begin{equation}
+\mathcal{L}(\vx,S)=-\E_{q_\phi(\vz\mid\vx_S)}\big[\log p_\theta(\vx\mid\vz)\big]
++\beta\,\KL\big(q_\phi(\vz\mid\vx_S)\,\|\,p(\vz)\big),
+\label{eq:loss}
+\end{equation}
+where the reconstruction term is the binary cross-entropy summed over all
+$52\times4096$ pixels of \emph{all} letters, not only those in $S$, and
+\begin{equation}
+\KL=\sum_{i=1}^{d_z}\KL_i,\qquad \KL_i=\tfrac12\big(\mu_i^2+\sigma_i^2-1-\log\sigma_i^2\big).
+\label{eq:kl}
+\end{equation}
+The expectation uses one sample with the reparameterisation
+$\vz=\vmu+\boldsymbol\sigma\odot\boldsymbol\epsilon$, $\boldsymbol\epsilon\sim\mathcal N(0,I)$.
+Because the reconstruction term is summed over 212,992 pixels, it is far larger than
+the KL term, so moderate values of $\beta$ change the balance only a little.
+
+\subsection{Training}\label{sec:training}
+Algorithm~\ref{alg:train} gives one training run. The key step is the random
+letter subset: with probability $p$ (default 0.5) a font in the batch shows the
+encoder only $k$ random letters, $k\sim\mathcal{U}\{1,\dots,52\}$, while the loss
+still asks for all 52. This trains the few-shot model (Q3) inside the VAE. The
+``few-shot training'' variant uses $p=0.9$ and a log-uniform $k$,
+$k=\lfloor\exp(u)\rfloor$ with $u\sim\mathcal{U}(0,\log53)$, so that small $k$ is
+common. The weight of the KL term grows linearly from 0 to $\beta$ over the first 10
+epochs \citep{bowman2016}, which avoids codes collapsing to the prior early on. Rare
+spikes of the loss are handled by clipping the gradient norm to 5 times its running
+mean.
+
+\begin{algorithm}[!htbp]
+\caption{Training the font-level VAE (one run, one seed)}\label{alg:train}
+\begin{algorithmic}[1]
+\Require training fonts $\{\vx^{(n)}\}$, $\beta$, $p$, epochs $T=100$, batch $B=16$, warm-up $T_w=10$
+\State set the random seeds of Python, NumPy and PyTorch; initialise $\theta,\phi$; Adam, learning rate $10^{-3}$
+\For{epoch $t=1,\dots,T$}
+  \For{each batch of $B$ fonts}
+    \For{each font $n$ in the batch}
+      \State with probability $p$: draw $k$ and a random set $S_n$ of $k$ letters; otherwise $S_n=\{1..52\}$
+    \EndFor
+    \State $\beta_t\gets\beta\cdot\min(1,\ \text{step}/(T_w\cdot\text{steps per epoch}))$ \Comment{KL warm-up}
+    \State encode $\vx^{(n)}_{S_n}$ (Eq.~\ref{eq:enc}), sample $\vz_n$, decode all 52 letters
+    \State loss $\gets\frac1B\sum_n\mathcal{L}(\vx^{(n)},S_n)$ with $\beta_t$ (Eq.~\ref{eq:loss}); backpropagate
+    \State clip the gradient norm at $5\times$ its running mean; Adam step
+  \EndFor
+  \If{$t$ is a multiple of 5 and the warm-up is over}
+    \State compute the loss on the validation fonts (all 52 letters given, $\vz=\vmu$); keep the best checkpoint
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Baselines for few-shot generation}
+For Q3 every method gets the $k$ given letters of a test font and must produce the
+other $52-k$:
+\begin{itemize}
+\item \textbf{Mean font}: the average training font, ignoring the input.
+\item \textbf{Nearest training font}: the training font with the smallest squared
+  distance on the given letters, copied whole.
+\item \textbf{Bayesian PCA} (PCA-$d$, $d\in\{32,128\}$): font-level PCA read as
+  probabilistic PCA \citep{tipping1999}. With component matrix $W$, mean $\mathbf{m}$,
+  component variances $\Lambda=\operatorname{diag}(\lambda_1..\lambda_d)$ and residual
+  noise variance $s^2$, the posterior mean of the scores given only the observed
+  pixels $o$ is
+  \begin{equation}
+  \hat{\mathbf{s}}=\big(W_oW_o^\top/s^2+\Lambda^{-1}\big)^{-1}W_o(\vx_o-\mathbf{m}_o)/s^2,
+  \label{eq:ppca}
+  \end{equation}
+  a ridge regression whose prior shrinks unseen directions; the font is decoded as
+  $\mathbf{m}+W^\top\hat{\mathbf s}$, clipped to $[0,1]$.
+\item \textbf{VAE}: encode only the given letters ($\vz=\vmu$, Eq.~\ref{eq:enc}) and
+  decode all 52.
+\end{itemize}
+
+\subsection{Evaluation metrics}
+\begin{itemize}
+\item \textbf{MSE per pixel} on test fonts, pixels in $[0,1]$, with $\vz=\vmu$. For
+  few-shot it is computed only on the letters that were \emph{not} given.
+\item \textbf{Ink IoU}: intersection over union of the ink masks (pixels $>0.5$) of
+  prediction and truth on the unseen letters; 1 is a perfect shape.
+\item \textbf{Dimensions in use}: number of latent dimensions whose average
+  $\KL_i$ (Eq.~\ref{eq:kl}) on the validation fonts exceeds 0.01, 0.1 or 0.5 nats. A
+  dimension below the threshold is effectively switched off.
+\item \textbf{Linear probe AUC}: logistic regression on the standardised codes,
+  fitted on the 456 training fonts, ROC AUC on the 210 held-out fonts (validation and
+  test; nothing is tuned on them). It asks whether a label is readable from the code.
+\item \textbf{MIG} \citep{chen2018}: for each binary label $y$, each dimension is cut
+  into 10 quantile bins, and
+  $\mathrm{MIG}=\big(I(z_{j^{(1)}};y)-I(z_{j^{(2)}};y)\big)/H(y)$, the gap in mutual
+  information between the best and second-best dimension, normalised by the label's
+  entropy; averaged over the four labels, on the training fonts. 1 means one dimension
+  carries the label alone, 0 means it is spread out.
+\end{itemize}
+
+\subsection{Experimental protocol}\label{sec:protocol}
+Table~\ref{tab:hyper} lists every setting and whether it was fixed or varied. The
+architecture and optimiser settings were set once at the start, checked on the
+validation fonts with a single first run, and not tuned further; the only choice made
+on validation data in each run is the checkpoint (best validation loss). $\beta$, the latent size and the
+letter-hiding schedule are not tuned but studied: we report all their values on the
+test fonts. Every VAE setting is trained with seeds 0, 1 and 2, and we report the mean
+and the population standard deviation over the seeds. PCA and FA are fitted once
+(seed 0 for the randomised solver). In total we trained 33 VAEs: 7 values of $\beta$
+$\times$ 3 seeds and 4 ablation variants $\times$ 3 seeds.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Hyperparameters and experimental settings.}
+\label{tab:hyper}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Setting & Value & How chosen \\
+\midrule
+Split & by family, 456 / 103 / 107 fonts, seed 0 & fixed \\
+Latent size $d_z$ & 32 (8 and 64 in the ablation) & fixed; ablation \\
+KL weight $\beta$ & $\{0.5, 1, 2, 4, 8, 16, 64\}$ & sensitivity study \\
+Letter hiding & $p=0.5$, $k\sim\mathcal U\{1..52\}$ ($p=0$ and $p=0.9$ log-uniform in the ablation) & fixed; ablation \\
+Network & width $w=32$, 256 features, letter embeddings of size 32 & set once \\
+Optimiser & Adam \citep{kingma2015adam}, learning rate $10^{-3}$, batch 16 fonts & set once \\
+Epochs, warm-up & 100 epochs, linear KL warm-up over 10 epochs & set once \\
+Gradient clipping & $5\times$ running mean of the gradient norm & fixed \\
+Checkpoint & best validation loss, evaluated every 5 epochs & validation fonts \\
+Seeds & 0, 1, 2 for every VAE setting & fixed \\
+Few-shot test & $k\in\{1,2,4,8,16,32\}$, 5 random letter sets per $k$ (seed 0), same sets for all methods & fixed \\
+Software & Python 3.12, PyTorch 2.4 \citep{paszke2019}, scikit-learn \citep{pedregosa2011}, & \\
+ & NumPy \citep{harris2020}, Matplotlib \citep{hunter2007}, fontTools \citep{fonttools} & \\
+Hardware & AMD RX 6600 XT via DirectML \citep{directml}, about 8.5 min per run & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================================
+\section{Results}\label{sec:results}
+
+All numbers in this section are on the 107 test fonts, which were used for nothing
+else, unless the text says otherwise. ``$\pm$'' is the standard deviation over the
+three seeds.
+
+\subsection{Main comparison: reconstruction}
+At $\beta=1$ the VAE reconstructs test fonts from all 52 letters with MSE
+$0.0100\pm0.0002$ per pixel, against $0.0096$ for font-level PCA with the same 32
+numbers (Table~\ref{tab:sweep}, last row). The difference is two standard deviations
+over seeds, so on pixel error the VAE does \emph{not} beat PCA; it matches it.
+Figure~\ref{fig:recon} shows that the reconstructions keep the style of unseen fonts
+(the slab serifs of Bitter, the heavy rounded forms of Titan One) but are slightly
+blurred, which is the typical failure of a pixel likelihood. From only the letters
+``Hang'' the VAE draws the other 48 letters with MSE $0.0134\pm0.0005$: the style
+survives, but heavy fonts get softer edges. Bayesian PCA with 32 components does
+better from the same four letters ($0.0113$), a first sign of the few-shot result in
+Section~\ref{sec:fewshot}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{recon.pdf}
+\caption{Reconstruction of two test fonts by the VAE ($\beta=1$, seed 0). In each block: the real
+letters, the VAE given all 52 letters, and the VAE given only H, a, n, g (left of the red line)
+drawing the rest.}
+\label{fig:recon}
+\end{figure}
+
+\subsection{Sensitivity to $\beta$ and to the seed (Q1)}
+Table~\ref{tab:sweep} and Figure~\ref{fig:sweep} show the $\beta$ sweep. Up to
+$\beta=4$ the reconstruction error does not change beyond the seed spread
+($0.0099$--$0.0101$), and all 32 dimensions stay in use. From $\beta=8$ the model
+switches dimensions off: at $\beta=64$ only $5.7\pm0.5$ dimensions carry more than
+0.5 nats, the information per font falls from $114$ to $10$ nats, and the error grows
+by only 11\,\% to $0.0111\pm0.0002$. Most of what distinguishes these fonts therefore
+fits into about six numbers. Few-shot error from ``Hang'' does not suffer at all and
+is lowest at $\beta=16$ ($0.0130\pm0.0001$): a simpler code generalises at least as
+well from four letters. The seed spread is small for reconstruction (at most
+$0.0005$) but large for the KL at small $\beta$ ($\pm11$ nats at $\beta=0.5$).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{$\beta$ sweep, $d_z=32$, test fonts, mean $\pm$ std over 3 seeds. MSE per pixel
+(lower is better; best in bold); the KL and dimension counts are measured on the validation fonts.
+The last row is font-level PCA with 32 components (Bayesian PCA for ``Hang'').}
+\label{tab:sweep}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{ccccc c}
+\toprule
+$\beta$ & MSE, all 52 given & MSE, ``Hang'' given & KL (nats) & dims KL $>0.1$ & dims KL $>0.5$ \\
+\midrule
+\inputtable{tables/sweep.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{sweep.pdf}
+\caption{Sensitivity to $\beta$ (mean $\pm$ std over 3 seeds; $\beta$ on a log scale).
+(a) Test MSE per pixel with all 52 letters given and with only ``Hang'' given (48 unseen letters);
+dashed lines: PCA with $d=32$ on the same input (dark: all letters, light: Bayesian PCA from ``Hang'').
+(b) Number of latent dimensions whose validation KL exceeds 0.01, 0.1 and 0.5 nats.
+(c) Total KL per validation font in nats (log scale).}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{What the latent space encodes (Q1, Q2)}
+Table~\ref{tab:latent} and Figure~\ref{fig:latent} compare the codes. All four labels
+are linearly readable from every model: the probe AUC is at least $0.88$ for the VAE
+and $0.94$ for PCA and FA, so the VAE does not know \emph{more} about these
+properties than the linear models; for handwriting at $\beta=64$ it knows clearly less
+($0.88\pm0.01$), because few dimensions remain and handwriting is rare. Whether one
+axis carries one property is a different matter. MIG rises with $\beta$, from
+$0.06\pm0.01$ at $\beta=1$ to $0.15\pm0.05$ at $\beta=64$, as \citet{higgins2017}
+predict, but it stays below PCA ($0.17$) and clearly below varimax-rotated FA ($0.22$)
+at every $\beta$. The spread over seeds is large ($\pm0.05$ at $\beta=64$) and not
+monotone ($\beta=16$ falls back to $0.06$), in line with \citet{locatello2019}: which
+axes become aligned depends on the run. The answer to the first half of Q1 is
+therefore that \emph{directions} exist for weight, slant, serifs and script, but they
+are rarely single coordinates of the VAE.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Latent space of the font-level models, $d=32$. Probe ROC AUC on the 210 held-out fonts
+(higher means the label is linearly readable) and MIG on the training fonts (higher means one
+dimension carries the label). VAE: mean $\pm$ std over 3 seeds.}
+\label{tab:latent}
+\begin{tabular}{lccccc}
+\toprule
+Model & AUC bold & AUC italic & AUC serif & AUC handwriting & MIG \\
+\midrule
+\inputtable{tables/latent.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{latent.pdf}
+\caption{(a) Linear-probe ROC AUC for each label (logistic regression fitted on training fonts,
+evaluated on the 210 held-out fonts; axis starts at 0.85). (b) Mutual information gap, mean over the
+four labels, on training fonts. VAE bars: mean $\pm$ std over 3 seeds; PCA and FA are single fits.}
+\label{fig:latent}
+\end{figure}
+
+Figure~\ref{fig:directions} shows what the nonlinear decoder adds (Q2). We move the
+average training font along the attribute vector (mean code of fonts with the label
+minus mean code of fonts without it), once in the VAE and once in PCA. Both models
+move in the right direction: letters get heavier, slant, gain serifs or become
+script. But PCA can only add images, so its letters fade and show double edges,
+most visibly towards handwriting, while every point of the VAE path is drawn as a
+single clean letter. The VAE does not encode more information than PCA
+(Table~\ref{tab:latent}); its advantage is that it decodes every point of the space to
+a plausible font.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{directions.pdf}
+\caption{Moving along property directions. For each label, the mean training font plus $t$ times
+the difference between the mean code of fonts with and without the label, for the VAE ($\beta=1$,
+seed 0) and for PCA ($d=32$), letters R, a, g. $t=0$ is the average font.}
+\label{fig:directions}
+\end{figure}
+
+\subsection{Few-shot generation (Q3)}\label{sec:fewshot}
+Table~\ref{tab:fewshot} and Figure~\ref{fig:fewshot} answer Q3. Every VAE trained with
+hidden letters improves steadily with the number of given letters and beats the mean
+font and the nearest training font from $k=2$ on. Copying the nearest font gives sharp
+letters, but of the wrong font, and stops improving after a few letters. Bayesian PCA
+with 128 components, however, has the lowest pixel error at every $k$, and even with
+the same 32 numbers it is better than the VAE for $k\le8$. Conditioning a
+linear-Gaussian model on observed pixels (Eq.~\ref{eq:ppca}) is exact, while the VAE
+has to learn this inference through an encoder trained on random subsets. Training
+with mostly hidden letters narrows the gap where it matters most: at $k=1$ the error
+falls from $0.0201\pm0.0009$ to $0.0150\pm0.0004$ (25\,\% lower, close to PCA-32's
+$0.0146$), at the price of a slightly worse result for $k\ge16$. The ink IoU
+(Figure~\ref{fig:fewshot}b) gives the same ranking.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Few-shot generation on the 107 test fonts: MSE per pixel on the $52-k$ unseen letters
+(lower is better; best in bold), averaged over 5 random letter sets per $k$. VAE rows: mean $\pm$
+std over 3 seeds; other rows: mean $\pm$ std over the 5 letter sets. All six values of $k$ are in
+Figure~\ref{fig:fewshot}.}
+\label{tab:fewshot}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & $k=1$ & $k=4$ & $k=16$ & $k=32$ \\
+\midrule
+\inputtable{tables/fewshot.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fewshot.pdf}
+\caption{Few-shot generation against the number of given letters $k$ (log scale), test fonts,
+5 random letter sets per $k$. (a) MSE per pixel on the unseen letters; the curve without hidden
+letters starts at 0.054 at $k=1$, above the plotted range. (b) Ink IoU (pixels $>0.5$) on the unseen
+letters. VAE error bars: std over 3 seeds.}
+\label{fig:fewshot}
+\end{figure}
+
+Figure~\ref{fig:fewshot-ex} shows two test fonts. For the serif face Nanum Myeongjo,
+the VAE and Bayesian PCA both keep the serifs and the stroke contrast, while the
+nearest training font is sharp but has a different design. The thin script font
+Licorice is the hard case: four letters do not say how its capitals look, both models
+fall back towards an average blurred script, and the nearest font is an upright sans.
+Handwriting fonts are rare in the data (51 training, 8 test fonts) and their capitals
+cannot be predicted from lowercase letters.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fewshot_examples.pdf}
+\caption{Few-shot examples on two test fonts. Only H, a, n, g (left of the red line) are given; the
+other letters are generated by the VAE trained with mostly hidden letters ($\beta=1$, seed 0), by
+Bayesian PCA with 128 components, or copied from the nearest training font.}
+\label{fig:fewshot-ex}
+\end{figure}
+
+\subsection{Ablation study}
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} remove or change one part of
+the model at a time ($\beta=1$, 3 seeds each). Hiding letters during training is the
+component that matters: without it the model reconstructs full fonts marginally
+better ($0.0097$ against $0.0100$), but from ``Hang'' its error almost triples to
+$0.0385\pm0.0034$, since the encoder has never seen four letters alone. Hiding letters
+in 90\,\% of the fonts with mostly small $k$ improves few-shot error further
+($0.0120\pm0.0005$) but costs on full fonts ($0.0110\pm0.0003$): one encoder has to
+serve every $k$. The latent size hardly matters: $d_z=8$ is as good as 32 from
+``Hang'', and 64 adds nothing, which agrees with the $\beta$ sweep: about 6 to 8
+numbers describe most of the variation in these fonts.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Ablation, $\beta=1$, test fonts, mean $\pm$ std over 3 seeds. $\Delta$ is the change of
+the mean against the full model (negative is better). The KL is on the validation fonts, in nats.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Variant & MSE, all 52 & $\Delta$ & MSE, ``Hang'' & $\Delta$ & KL \\
+\midrule
+\inputtable{tables/ablation.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{ablation.pdf}
+\caption{Ablation: test MSE per pixel (mean $\pm$ std over 3 seeds) with (a) all 52 letters given and
+(b) only H, a, n, g given (error on the 48 other letters). Dotted line: the full model. Note the
+different horizontal scales.}
+\label{fig:ablation}
+\end{figure}
+
+% =========================================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Q1: directions and $\beta$.} Weight, slant, serifs and script are all
+linearly readable from the VAE code (AUC 0.88--1.00), and moving along their mean
+directions changes fonts in the expected way (Figure~\ref{fig:directions}). Raising
+$\beta$ makes the code much more compact (about 6 active dimensions at $\beta=64$) for
+little loss in reconstruction, and MIG rises from 0.06 to 0.15. This is the effect
+\citet{higgins2017} describe, but it is weak and unstable across seeds, as
+\citet{locatello2019} warn: $\beta$ alone does not produce one-dimension-per-property
+codes for fonts.
+
+\paragraph{Q2: what the nonlinear model adds.} On numbers that measure information
+(reconstruction error, probe AUC), the VAE is equal to PCA, not better. Rotated factor
+analysis even gives cleaner single axes, as \citet{kaiser1958} intended. The VAE's
+advantage is qualitative but real: every point of its space decodes to one coherent
+font (Figures~\ref{fig:recon} and~\ref{fig:directions}), whereas PCA interpolates
+images and produces ghosted letters. This matches the motivation of
+\citet{campbell2014} for a nonlinear manifold of fonts.
+
+\paragraph{Q3: few-shot generation.} Yes, a model conditioned on a few letters can
+generate the rest of the alphabet in the right style, but only if it is trained for
+it: hiding letters is essential (error $\times2.9$ without it). On pixel error,
+Bayesian PCA \citep{tipping1999} is a strong and underrated baseline that is better at
+every $k$; learned models such as MC-GAN \citep{azadi2018} are usually compared only
+with other deep models. Evaluation should therefore use several letter sets, report
+the error only on unseen letters, include a linear Bayesian baseline and a nearest
+neighbour, and add a shape measure such as IoU, because MSE rewards blurred averages.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \textbf{Metric.} MSE per pixel favours blurred average letters and does not
+  measure how a font looks; a perceptual metric or a human study could rank the
+  methods differently.
+\item \textbf{Resolution and training length.} $64\times64$ raster images lose thin
+  details, and 100 epochs are short: the validation loss was still falling, so the VAE
+  numbers are a lower bound on what the model can do.
+\item \textbf{Seeds and split.} Three seeds give a rough estimate of the spread, and
+  there is one family-level split; repeated splits would give a fuller picture.
+\item \textbf{Small groups.} The test set has 8 handwriting fonts and no monospace
+  font, so handwriting results are noisy and monospace is not evaluated.
+\item \textbf{Labels.} The bold label is relative to the family, which makes weight
+  look weaker for every model than it is.
+\item \textbf{Scope.} Only Latin letters from one open collection; other scripts and
+  commercial fonts may behave differently.
+\end{itemize}
+The data are fonts released under an open licence and contain no personal
+information.
+
+% =========================================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+A font-level $\beta$-VAE learns a continuous space of typefaces from 666 open fonts
+in which every point draws a complete alphabet. It matches PCA on test reconstruction
+($0.0100\pm0.0002$ against $0.0096$ per pixel), compresses fonts into about six
+informative numbers at $\beta=64$ for 11\,\% more error, and completes a font from
+four letters with error $0.0134\pm0.0005$, but only when letters are hidden during
+training (otherwise $0.0385$). Clean single axes did not come for free: varimax-rotated
+factor analysis keeps the highest MIG ($0.22$ against $0.15\pm0.05$), and Bayesian
+PCA stays the best few-shot model on pixel error. Next steps are longer training, a
+perceptual loss for sharper letters, higher resolution, and a human evaluation of
+generated fonts.
+
+% =========================================================================================
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Reproducing the results}\label{app:repro}
+The code is at
+\url{https://github.com/disagreeg/typeface-vae}. It consists of
+separate Python files with fixed random seeds; \texttt{requirements.txt} pins the
+library versions used, and the README explains every step. From a fresh copy:
+{\footnotesize
+\begin{verbatim}
+pip install -r requirements.txt
+python prepare_data.py                 # download google/fonts @ 97b86ff6f3, render glyphs
+python baseline_pca.py                 # Table 2, Figures 2-3
+python baseline_fa.py                  # Tables 2-3, Figure 4
+python sweep.py --device dml           # 21 beta runs (or --device cuda / cpu)
+python sweep.py --group ablation --device dml    # 12 ablation runs
+python sweep.py --summary; python sweep.py --summary --group ablation
+python analyze_latents.py              # results/q1_latents.csv
+python eval_fewshot.py --groups vae_z32_b1 vae_z32_b1_nopartial \
+       vae_z32_b1_fewshot vae_z8_b1 vae_z32_b16      # results/q3_fewshot.csv
+python report_figures.py               # every other figure and table of this report
+\end{verbatim}}
+The baselines take a few minutes on a laptop CPU; the 33 VAE runs take about 5 hours
+on an AMD RX 6600 XT through DirectML and also run on CUDA GPUs or, slowly, on the CPU.
+\texttt{report\_figures.py} writes the result tables of this report
+(\texttt{report/tables/*.tex}) and its figures directly from the files in
+\texttt{results/} and \texttt{checkpoints/}, so no number is copied by hand except
+those of Tables~\ref{tab:glyph} and~\ref{tab:fa}, which \texttt{baseline\_pca.py} and
+\texttt{baseline\_fa.py} print.
+
+\end{document}
