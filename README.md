@@ -36,9 +36,10 @@ python analyze_latents.py --figure checkpoints/vae_z32_b1_s0.pt checkpoints/vae_
 python eval_fewshot.py --groups vae_z32_b1 vae_z32_b1_nopartial vae_z32_b1_fewshot vae_z8_b1 vae_z32_b16   # Q3
 ```
 
-The rendered data set `data/glyphs64.npz` (about 10 MB) is already in the
-repository. To rebuild it from scratch (downloads about 350 MB of fonts, about one
-minute):
+The rendered data set `data/glyphs64.npz` (about 10 MB) is not in the repository.
+Build it first, before any other script (downloads about 350 MB of fonts from the
+official [google/fonts](https://github.com/google/fonts) repository at a fixed
+commit, about one minute):
 
 ```bash
 python prepare_data.py

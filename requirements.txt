@@ -1,10 +1,10 @@
-# Versions tested on Windows 11, Python 3.12
-numpy>=2.0
-scikit-learn>=1.5
-matplotlib>=3.8
-pillow>=10.0
-fonttools>=4.40
-requests>=2.31
-torch>=2.3
+# Exact versions used for all results (Windows 11, Python 3.12.6)
+numpy==2.5.5
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pillow==13.0.0
+fonttools==4.69.1
+requests==2.34.2
+torch==2.4.1
 # Optional, Windows only: run PyTorch on an AMD or Intel GPU through DirectML
-# torch-directml
+# torch-directml==0.2.5.dev240914
